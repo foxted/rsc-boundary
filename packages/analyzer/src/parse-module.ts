@@ -37,7 +37,9 @@ interface Binding {
 type Scope = Map<string, Binding>;
 
 function locOf(sourceFile: ts.SourceFile, node: ts.Node): Location {
-  const start = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+  const start = sourceFile.getLineAndCharacterOfPosition(
+    node.getStart(sourceFile),
+  );
   const end = sourceFile.getLineAndCharacterOfPosition(node.getEnd());
   return {
     line: start.line + 1,
@@ -66,8 +68,11 @@ function getFileDirective(sourceFile: ts.SourceFile): Directive | null {
   return null;
 }
 
-function hasUseServerPrologue(body: ts.ConciseBody | ts.Block | ts.ModuleBlock): boolean {
-  const statements = ts.isBlock(body) || ts.isModuleBlock(body) ? body.statements : null;
+function hasUseServerPrologue(
+  body: ts.ConciseBody | ts.Block | ts.ModuleBlock,
+): boolean {
+  const statements =
+    ts.isBlock(body) || ts.isModuleBlock(body) ? body.statements : null;
   if (!statements) return false;
   for (const stmt of statements) {
     if (ts.isExpressionStatement(stmt) && ts.isStringLiteral(stmt.expression)) {
@@ -97,7 +102,8 @@ function isCreateServerFnExpr(expr: ts.Expression): boolean {
   let current: ts.Expression = unwrap(expr);
   while (ts.isCallExpression(current)) {
     const callee = current.expression;
-    if (ts.isIdentifier(callee) && callee.text === "createServerFn") return true;
+    if (ts.isIdentifier(callee) && callee.text === "createServerFn")
+      return true;
     if (ts.isPropertyAccessExpression(callee)) {
       current = callee.expression;
       continue;
@@ -161,7 +167,8 @@ function lookup(scopes: Scope[], name: string): Binding | undefined {
 function isPropertyNameIdentifier(node: ts.Identifier): boolean {
   const parent = node.parent;
   if (!parent) return false;
-  if (ts.isPropertyAccessExpression(parent) && parent.name === node) return true;
+  if (ts.isPropertyAccessExpression(parent) && parent.name === node)
+    return true;
   if (ts.isPropertyAssignment(parent) && parent.name === node) return true;
   if (ts.isMethodDeclaration(parent) && parent.name === node) return true;
   if (ts.isJsxAttribute(parent) && parent.name === node) return true;
@@ -175,7 +182,8 @@ function tagNameText(tag: ts.JsxTagNameExpression): string | null {
   if (ts.isPropertyAccessExpression(tag) && ts.isIdentifier(tag.expression)) {
     return tag.expression.text;
   }
-  if (ts.isJsxNamespacedName(tag)) return `${tag.namespace.text}:${tag.name.text}`;
+  if (ts.isJsxNamespacedName(tag))
+    return `${tag.namespace.text}:${tag.name.text}`;
   return null;
 }
 
@@ -198,14 +206,18 @@ function collectDeclaredNames(
       return;
     }
     for (const el of n.elements) {
-      if (ts.isOmittedExpression(el) || ts.isBindingElement(el) === false) continue;
+      if (ts.isOmittedExpression(el) || ts.isBindingElement(el) === false)
+        continue;
       visitBinding(el.name);
     }
   };
   visitBinding(name);
 }
 
-function classifyExpr(expr: ts.Expression, scopes: Scope[]): {
+function classifyExpr(
+  expr: ts.Expression,
+  scopes: Scope[],
+): {
   kind: PropKind | null;
   isServerAction: boolean;
 } {
@@ -320,7 +332,8 @@ export function parseSourceFile(
   }
 
   function handleImportDeclaration(node: ts.ImportDeclaration): void {
-    if (!node.moduleSpecifier || !ts.isStringLiteral(node.moduleSpecifier)) return;
+    if (!node.moduleSpecifier || !ts.isStringLiteral(node.moduleSpecifier))
+      return;
     const specifier = node.moduleSpecifier.text;
     const loc = locOf(sourceFile, node.moduleSpecifier);
     const isTypeOnly = node.importClause?.isTypeOnly === true;
@@ -379,7 +392,8 @@ export function parseSourceFile(
   }
 
   function handleExportDeclaration(node: ts.ExportDeclaration): void {
-    if (!node.moduleSpecifier || !ts.isStringLiteral(node.moduleSpecifier)) return;
+    if (!node.moduleSpecifier || !ts.isStringLiteral(node.moduleSpecifier))
+      return;
     const specifier = node.moduleSpecifier.text;
     const loc = locOf(sourceFile, node.moduleSpecifier);
     const isTypeOnly = node.isTypeOnly;
@@ -407,10 +421,16 @@ export function parseSourceFile(
   }
 
   function handleFunctionLike(
-    node: ts.FunctionDeclaration | ts.FunctionExpression | ts.ArrowFunction | ts.MethodDeclaration,
+    node:
+      | ts.FunctionDeclaration
+      | ts.FunctionExpression
+      | ts.ArrowFunction
+      | ts.MethodDeclaration,
   ): void {
     const name =
-      "name" in node && node.name && ts.isIdentifier(node.name) ? node.name.text : null;
+      "name" in node && node.name && ts.isIdentifier(node.name)
+        ? node.name.text
+        : null;
     const isServerAction = node.body ? hasUseServerPrologue(node.body) : false;
     if (name) {
       addBinding(scopes[scopes.length - 1] ?? moduleScope, name, {
@@ -424,14 +444,18 @@ export function parseSourceFile(
     }
     const bodyScope = pushScope();
     for (const param of node.parameters) {
-      collectDeclaredNames(param.name, {
-        kind: "param",
-        isServerAction: false,
-        isCreateServerFn: false,
-        constructedType: null,
-        importSpecifier: null,
-        importName: null,
-      }, bodyScope);
+      collectDeclaredNames(
+        param.name,
+        {
+          kind: "param",
+          isServerAction: false,
+          isCreateServerFn: false,
+          constructedType: null,
+          importSpecifier: null,
+          importName: null,
+        },
+        bodyScope,
+      );
     }
     if (node.body) visit(node.body);
     popScope();
@@ -547,17 +571,26 @@ export function parseSourceFile(
       const isServerAction = init ? functionIsServerAction(init) : false;
       const isCreateServerFn = init ? isCreateServerFnExpr(init) : false;
       const constructedType = init ? constructedTypeOf(init) : null;
-      collectDeclaredNames(node.name, {
-        kind: isFn ? "function" : "variable",
-        isServerAction,
-        isCreateServerFn,
-        constructedType,
-        importSpecifier: null,
-        importName: null,
-      }, scopes[scopes.length - 1] ?? moduleScope);
+      collectDeclaredNames(
+        node.name,
+        {
+          kind: isFn ? "function" : "variable",
+          isServerAction,
+          isCreateServerFn,
+          constructedType,
+          importSpecifier: null,
+          importName: null,
+        },
+        scopes[scopes.length - 1] ?? moduleScope,
+      );
     }
 
-    if (ts.isBlock(node) || ts.isModuleBlock(node) || ts.isCaseClause(node) || ts.isDefaultClause(node)) {
+    if (
+      ts.isBlock(node) ||
+      ts.isModuleBlock(node) ||
+      ts.isCaseClause(node) ||
+      ts.isDefaultClause(node)
+    ) {
       pushScope();
       ts.forEachChild(node, visit);
       popScope();
@@ -585,7 +618,10 @@ export function parseSourceFile(
         obj.expression.text === "process" &&
         obj.name.text === "env"
       ) {
-        envAccesses.push({ name: node.name.text, loc: locOf(sourceFile, node) });
+        envAccesses.push({
+          name: node.name.text,
+          loc: locOf(sourceFile, node),
+        });
       }
     }
     if (ts.isElementAccessExpression(node)) {

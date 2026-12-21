@@ -61,7 +61,9 @@ function asFramework(value: string | undefined): FrameworkOption {
 function asFormat(value: string | undefined, jsonFlag: boolean): OutputFormat {
   if (value) {
     if (value === "text" || value === "json" || value === "sarif") return value;
-    throw new UsageError(`Invalid --format '${value}'. Use text, json, or sarif.`);
+    throw new UsageError(
+      `Invalid --format '${value}'. Use text, json, or sarif.`,
+    );
   }
   return jsonFlag ? "json" : "text";
 }
@@ -119,8 +121,14 @@ export function parseCli(argv: string[]): ParsedCli {
   if (!commandRaw) {
     throw new UsageError("Missing command. Use check, explain, or graph.");
   }
-  if (commandRaw !== "check" && commandRaw !== "explain" && commandRaw !== "graph") {
-    throw new UsageError(`Unknown command '${commandRaw}'. Use check, explain, or graph.`);
+  if (
+    commandRaw !== "check" &&
+    commandRaw !== "explain" &&
+    commandRaw !== "graph"
+  ) {
+    throw new UsageError(
+      `Unknown command '${commandRaw}'. Use check, explain, or graph.`,
+    );
   }
 
   if (commandRaw === "explain" && !rest[0]) {
@@ -130,7 +138,9 @@ export function parseCli(argv: string[]): ParsedCli {
   const json = values.json === true;
   const format = asFormat(values.format, json);
   if (commandRaw === "explain" && format === "sarif") {
-    throw new UsageError("explain does not support --format sarif. Use text or json.");
+    throw new UsageError(
+      "explain does not support --format sarif. Use text or json.",
+    );
   }
 
   return {

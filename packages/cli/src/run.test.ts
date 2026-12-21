@@ -39,7 +39,10 @@ describe("runCli check", () => {
       ["check", join(analyzerFixtures, "next-app"), "--json"],
       process.cwd(),
     );
-    const body = JSON.parse(result.stdout) as { version: number; framework: string };
+    const body = JSON.parse(result.stdout) as {
+      version: number;
+      framework: string;
+    };
     expect(body.version).toBe(1);
     expect(body.framework).toBe("next");
   });
@@ -96,7 +99,10 @@ describe("runCli explain and graph", () => {
     expect(text.stdout).toContain("components/ok-client.tsx");
 
     const json = runCli(["explain", file, "--json"], process.cwd());
-    const body = JSON.parse(json.stdout) as { kind: string; clientChains: string[][] };
+    const body = JSON.parse(json.stdout) as {
+      kind: string;
+      clientChains: string[][];
+    };
     expect(body.kind).toBe("client-inherited");
     expect(body.clientChains.length).toBeGreaterThan(0);
   });
@@ -139,7 +145,9 @@ export function Missing() {
 }
 `;
     execFileSync("git", ["init"], { cwd: dir });
-    execFileSync("git", ["config", "user.email", "test@example.com"], { cwd: dir });
+    execFileSync("git", ["config", "user.email", "test@example.com"], {
+      cwd: dir,
+    });
     execFileSync("git", ["config", "user.name", "Test"], { cwd: dir });
     execFileSync("git", ["add", "."], { cwd: dir });
     execFileSync("git", ["commit", "-m", "init"], { cwd: dir });
@@ -147,10 +155,14 @@ export function Missing() {
     writeFileSync(join(dir, "app", "missing.tsx"), missingSource);
 
     const changed = runCli(["check", dir, "--changed", "--json"], dir);
-    const body = JSON.parse(changed.stdout) as { findings: Array<{ file: string; ruleId: string }> };
+    const body = JSON.parse(changed.stdout) as {
+      findings: Array<{ file: string; ruleId: string }>;
+    };
     expect(body.findings.length).toBeGreaterThan(0);
     expect(body.findings.every((f) => f.file === "app/missing.tsx")).toBe(true);
-    expect(body.findings.some((f) => f.ruleId === "missing-use-client")).toBe(true);
+    expect(body.findings.some((f) => f.ruleId === "missing-use-client")).toBe(
+      true,
+    );
 
     execFileSync("git", ["add", "."], { cwd: dir });
     execFileSync("git", ["commit", "-m", "add missing"], { cwd: dir });
@@ -160,9 +172,13 @@ export function Missing() {
     );
 
     const since = runCli(["check", dir, "--since", "HEAD", "--json"], dir);
-    const sinceBody = JSON.parse(since.stdout) as { findings: Array<{ file: string }> };
+    const sinceBody = JSON.parse(since.stdout) as {
+      findings: Array<{ file: string }>;
+    };
     expect(sinceBody.findings.length).toBeGreaterThan(0);
-    expect(sinceBody.findings.every((f) => f.file === "app/missing.tsx")).toBe(true);
+    expect(sinceBody.findings.every((f) => f.file === "app/missing.tsx")).toBe(
+      true,
+    );
   });
 });
 
@@ -174,7 +190,10 @@ describe("runCli errors", () => {
   });
 
   it("exits 2 when explain file is missing", () => {
-    const result = runCli(["explain", "/tmp/does-not-exist-rsc-boundary.tsx"], process.cwd());
+    const result = runCli(
+      ["explain", "/tmp/does-not-exist-rsc-boundary.tsx"],
+      process.cwd(),
+    );
     expect(result.exitCode).toBe(2);
   });
 });

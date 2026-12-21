@@ -45,7 +45,11 @@ export function loadTsconfigPaths(projectRoot: string): TsconfigPaths {
     }
   }
   if (!configPath) {
-    const found = ts.findConfigFile(projectRoot, ts.sys.fileExists, "tsconfig.json");
+    const found = ts.findConfigFile(
+      projectRoot,
+      ts.sys.fileExists,
+      "tsconfig.json",
+    );
     if (found) configPath = found;
   }
   if (!configPath) {
@@ -57,9 +61,7 @@ export function loadTsconfigPaths(projectRoot: string): TsconfigPaths {
 
   const options = parsed.options;
   const configDir = dirname(configPath);
-  const baseUrl = options.baseUrl
-    ? resolve(configDir, options.baseUrl)
-    : null;
+  const baseUrl = options.baseUrl ? resolve(configDir, options.baseUrl) : null;
   const aliases: PathAlias[] = [];
   const paths = options.paths ?? {};
 
@@ -78,10 +80,7 @@ export function loadTsconfigPaths(projectRoot: string): TsconfigPaths {
   return { baseUrl, aliases };
 }
 
-export function matchAlias(
-  specifier: string,
-  aliases: PathAlias[],
-): string[] {
+export function matchAlias(specifier: string, aliases: PathAlias[]): string[] {
   for (const alias of aliases) {
     if (alias.hasWildcard) {
       if (!specifier.startsWith(alias.prefix)) continue;

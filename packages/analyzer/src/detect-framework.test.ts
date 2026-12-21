@@ -18,6 +18,8 @@ describe("detectFramework", () => {
   });
 
   it("throws when auto-detect fails", () => {
-    expect(() => resolveFramework(process.cwd(), "auto")).toThrow(AnalyzerError);
+    expect(() => resolveFramework(process.cwd(), "auto")).toThrow(
+      AnalyzerError,
+    );
   });
 });

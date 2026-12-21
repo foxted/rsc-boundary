@@ -98,7 +98,11 @@ export function buildBoundaryGraph(options: AnalyzeOptions): BoundaryGraph {
     .flatMap(([from, list]) =>
       list
         .filter((edge) => edge.toFile)
-        .filter((edge) => nodeSet.has(from) || (edge.toFile ? nodeSet.has(edge.toFile) : false))
+        .filter(
+          (edge) =>
+            nodeSet.has(from) ||
+            (edge.toFile ? nodeSet.has(edge.toFile) : false),
+        )
         .map((edge) => ({
           from,
           to: edge.toFile as string,
@@ -111,11 +115,16 @@ export function buildBoundaryGraph(options: AnalyzeOptions): BoundaryGraph {
     framework,
     nodes,
     edges,
-    clientEntryPoints: graph.clientEntryPoints.filter((file) => nodeSet.has(file)),
+    clientEntryPoints: graph.clientEntryPoints.filter((file) =>
+      nodeSet.has(file),
+    ),
   };
 }
 
-function kindReason(kind: FileExplanation["kind"], directive: FileExplanation["directive"]): string {
+function kindReason(
+  kind: FileExplanation["kind"],
+  directive: FileExplanation["directive"],
+): string {
   switch (kind) {
     case "client-entry":
       return "File has a 'use client' directive, so it is a client bundle entry.";
@@ -155,9 +164,7 @@ export function explainFile(
     .sort();
   const importedBy = graph.importedBy.get(file) ?? [];
   const clientChains =
-    kind === "server"
-      ? []
-      : shortestClientChains(graph, file);
+    kind === "server" ? [] : shortestClientChains(graph, file);
   return {
     file,
     kind,

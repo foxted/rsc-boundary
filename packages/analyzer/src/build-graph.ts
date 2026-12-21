@@ -57,15 +57,25 @@ function followNamedExport(
   for (const imp of mod.imports) {
     if (!imp.isExport || !imp.resolvedFile) continue;
     if (imp.isStar) {
-      const hit = followNamedExport(files, imp.resolvedFile, importedName, seen);
+      const hit = followNamedExport(
+        files,
+        imp.resolvedFile,
+        importedName,
+        seen,
+      );
       if (hit) return hit;
       continue;
     }
     for (const name of imp.names) {
       if (name.isTypeOnly) continue;
-      if (name.localName === importedName || name.importedName === importedName) {
-        return followNamedExport(files, imp.resolvedFile, name.importedName, seen) ??
-          imp.resolvedFile;
+      if (
+        name.localName === importedName ||
+        name.importedName === importedName
+      ) {
+        return (
+          followNamedExport(files, imp.resolvedFile, name.importedName, seen) ??
+          imp.resolvedFile
+        );
       }
     }
   }
@@ -101,12 +111,17 @@ export function resolveExportOrigin(
   importedName: string | null,
   edges: Map<string, ResolvedImport[]>,
 ): string | null {
-  const resolved = (edges.get(fromFile) ?? []).find((edge) => edge.specifier === specifier);
+  const resolved = (edges.get(fromFile) ?? []).find(
+    (edge) => edge.specifier === specifier,
+  );
   if (!resolved?.toFile) return null;
   if (!importedName || importedName === "*" || importedName === "default") {
     return resolved.toFile;
   }
-  return followNamedExport(files, resolved.toFile, importedName, new Set()) ?? resolved.toFile;
+  return (
+    followNamedExport(files, resolved.toFile, importedName, new Set()) ??
+    resolved.toFile
+  );
 }
 
 function dfsReachable(
@@ -237,7 +252,9 @@ export function shortestClientChains(
 ): string[][] {
   const reverse = graph.importedBy;
   const chains: string[][] = [];
-  const queue: { node: string; path: string[] }[] = [{ node: target, path: [target] }];
+  const queue: { node: string; path: string[] }[] = [
+    { node: target, path: [target] },
+  ];
   const seen = new Set<string>([target]);
 
   while (queue.length > 0 && chains.length < limit) {
@@ -254,6 +271,8 @@ export function shortestClientChains(
     }
   }
 
-  chains.sort((a, b) => a.length - b.length || a.join("\0").localeCompare(b.join("\0")));
+  chains.sort(
+    (a, b) => a.length - b.length || a.join("\0").localeCompare(b.join("\0")),
+  );
   return chains;
 }

@@ -1,9 +1,14 @@
 import { builtinModules } from "node:module";
 import type { RuleDefinition, RuleId, Severity } from "./types";
 
-export const SOURCE_EXTENSIONS = [".tsx", ".ts", ".jsx", ".js", ".mjs", ".cjs"] as const;
-
-export const INDEX_BASENAMES = SOURCE_EXTENSIONS.map((ext) => `index${ext}`);
+export const SOURCE_EXTENSIONS = [
+  ".tsx",
+  ".ts",
+  ".jsx",
+  ".js",
+  ".mjs",
+  ".cjs",
+] as const;
 
 export const IGNORE_DIR_NAMES = new Set([
   "node_modules",

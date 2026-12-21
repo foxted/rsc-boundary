@@ -19,7 +19,9 @@ describe("buildBoundaryGraph", () => {
     expect(ok?.kind).toBe("client-entry");
     expect(ok?.directive).toBe("use client");
 
-    const inherited = graph.nodes.find((n) => n.file === "components/inherited-hooks.ts");
+    const inherited = graph.nodes.find(
+      (n) => n.file === "components/inherited-hooks.ts",
+    );
     expect(inherited?.kind).toBe("client-inherited");
 
     const shared = graph.nodes.find((n) => n.file === "lib/shared.ts");
@@ -42,7 +44,9 @@ describe("buildBoundaryGraph", () => {
       framework: "start",
     });
     const edge = graph.edges.find(
-      (e) => e.from === "app/routes/index.tsx" && e.to === "app/components/ok-client.tsx",
+      (e) =>
+        e.from === "app/routes/index.tsx" &&
+        e.to === "app/components/ok-client.tsx",
     );
     expect(edge?.specifier).toBe("~/components/ok-client");
     expect(graph.clientEntryPoints).toContain("app/components/ok-client.tsx");
@@ -70,7 +74,9 @@ describe("explainFile", () => {
     });
     expect(explanation.kind).toBe("client-entry");
     expect(explanation.directive).toBe("use client");
-    expect(explanation.clientChains[0]?.at(-1)).toBe("components/ok-client.tsx");
+    expect(explanation.clientChains[0]?.at(-1)).toBe(
+      "components/ok-client.tsx",
+    );
   });
 
   it("explains a client-inherited module with an import chain", () => {
@@ -81,7 +87,9 @@ describe("explainFile", () => {
     expect(explanation.kind).toBe("client-inherited");
     expect(explanation.clientChains.length).toBeGreaterThan(0);
     expect(explanation.clientChains[0]).toContain("components/ok-client.tsx");
-    expect(explanation.clientChains[0]).toContain("components/inherited-hooks.ts");
+    expect(explanation.clientChains[0]).toContain(
+      "components/inherited-hooks.ts",
+    );
   });
 
   it("explains a shared module", () => {

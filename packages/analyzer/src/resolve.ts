@@ -85,9 +85,10 @@ export function describeImport(
 ): ResolvedImport {
   const isNodeBuiltin = isNodeBuiltinSpecifier(specifier);
   const isServerOnly = specifier === "server-only";
-  const abs = isNodeBuiltin || isServerOnly
-    ? null
-    : resolveSpecifier(specifier, fromAbs, tsconfig);
+  const abs =
+    isNodeBuiltin || isServerOnly
+      ? null
+      : resolveSpecifier(specifier, fromAbs, tsconfig);
   return {
     specifier,
     fromFile,

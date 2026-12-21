@@ -23,13 +23,13 @@ const result = analyzeProject({
 
 ## Rules
 
-| ID | Severity | What it catches |
-| --- | --- | --- |
-| `unnecessary-use-client` | warning | `'use client'` with no hooks, browser APIs, event handlers, or class components |
-| `client-boundary-too-high` | warning | `'use client'` on a route entry (`page`/`layout` or a TanStack Start route file) |
-| `server-import-in-client` | error | Client-reachable module imports `server-only`, Node built-ins, or non-public `process.env` |
-| `non-serializable-prop` | error | Server Component passes functions/`Date`/`Map`/`Set`/`RegExp`/class instances to a Client Component |
-| `missing-use-client` | error | Server module uses client-only APIs without `'use client'` |
+| ID                         | Severity | What it catches                                                                                     |
+| -------------------------- | -------- | --------------------------------------------------------------------------------------------------- |
+| `unnecessary-use-client`   | warning  | `'use client'` with no hooks, browser APIs, event handlers, or class components                     |
+| `client-boundary-too-high` | warning  | `'use client'` on a route entry (`page`/`layout` or a TanStack Start route file)                    |
+| `server-import-in-client`  | error    | Client-reachable module imports `server-only`, Node built-ins, or non-public `process.env`          |
+| `non-serializable-prop`    | error    | Server Component passes functions/`Date`/`Map`/`Set`/`RegExp`/class instances to a Client Component |
+| `missing-use-client`       | error    | Server module uses client-only APIs without `'use client'`                                          |
 
 ## Public API
 

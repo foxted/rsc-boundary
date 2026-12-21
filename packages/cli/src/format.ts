@@ -20,9 +20,7 @@ export function formatFindingsText(result: AnalysisResult): string {
   }
   lines.push("");
   for (const f of findings) {
-    lines.push(
-      `${f.file}:${f.line}:${f.column}  ${f.severity}  ${f.ruleId}`,
-    );
+    lines.push(`${f.file}:${f.line}:${f.column}  ${f.severity}  ${f.ruleId}`);
     lines.push(`  ${f.message}`);
     if (f.chain && f.chain.length > 0) {
       lines.push(`  chain: ${f.chain.join(" -> ")}`);
@@ -140,7 +138,11 @@ export function formatSarif(
         results: result.findings.map((f: Finding) => ({
           ruleId: f.ruleId,
           level: f.severity,
-          message: { text: f.chain ? `${f.message} chain: ${f.chain.join(" -> ")}` : f.message },
+          message: {
+            text: f.chain
+              ? `${f.message} chain: ${f.chain.join(" -> ")}`
+              : f.message,
+          },
           locations: [
             {
               physicalLocation: {
@@ -161,7 +163,10 @@ export function formatSarif(
   return toJson(log);
 }
 
-export function shouldFail(result: AnalysisResult, failOn: "error" | "warning"): boolean {
+export function shouldFail(
+  result: AnalysisResult,
+  failOn: "error" | "warning",
+): boolean {
   if (result.summary.error > 0) return true;
   if (failOn === "warning" && result.summary.warning > 0) return true;
   return false;

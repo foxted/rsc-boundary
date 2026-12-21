@@ -12,14 +12,6 @@ export function isDirectory(path: string): boolean {
   }
 }
 
-export function isFile(path: string): boolean {
-  try {
-    return statSync(path).isFile();
-  } catch {
-    return false;
-  }
-}
-
 /**
  * Walk up from `start` looking for a Next.js / TanStack Start package root.
  * Falls back to the nearest package.json if no framework is detected.

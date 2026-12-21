@@ -4,7 +4,12 @@
   "tasks": {
     "test": {
       "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", "src/**", "vitest.config.ts", "../analyzer/test/**"]
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "src/**",
+        "vitest.config.ts",
+        "../analyzer/test/**"
+      ]
     }
   }
 }

@@ -3,7 +3,12 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { runCli } from "./run";
 
-const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const repoRoot = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "..",
+  "..",
+);
 
 const targets = [
   { name: "playgrounds/next", framework: "next" },
@@ -15,7 +20,13 @@ describe("CLI against real repo apps", () => {
   for (const target of targets) {
     it(`check ${target.name} does not crash`, () => {
       const result = runCli(
-        ["check", join(repoRoot, target.name), "--framework", target.framework, "--json"],
+        [
+          "check",
+          join(repoRoot, target.name),
+          "--framework",
+          target.framework,
+          "--json",
+        ],
         repoRoot,
       );
       expect(result.exitCode).toBeLessThan(2);

@@ -13,7 +13,8 @@
     "**/.vinxi/**",
     "**/coverage/**",
     "**/next-env.d.ts",
-    "**/routeTree.gen.ts"
+    "**/routeTree.gen.ts",
+    "packages/analyzer/test/fixtures/**"
   ],
   "settings": {
     "next": {

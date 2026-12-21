@@ -10,9 +10,9 @@ describe("analyzeProject filters", () => {
       includeFiles: ["components/missing.tsx"],
     });
     expect(result.findings.length).toBeGreaterThan(0);
-    expect(result.findings.every((f) => f.file === "components/missing.tsx")).toBe(
-      true,
-    );
+    expect(
+      result.findings.every((f) => f.file === "components/missing.tsx"),
+    ).toBe(true);
   });
 
   it("includePrefixes limits findings to a directory", () => {
@@ -21,11 +21,11 @@ describe("analyzeProject filters", () => {
       framework: "next",
       includePrefixes: ["app/client-route"],
     });
-    expect(result.findings.every((f) => f.file.startsWith("app/client-route/"))).toBe(
-      true,
-    );
-    expect(result.findings.some((f) => f.ruleId === "client-boundary-too-high")).toBe(
-      true,
-    );
+    expect(
+      result.findings.every((f) => f.file.startsWith("app/client-route/")),
+    ).toBe(true);
+    expect(
+      result.findings.some((f) => f.ruleId === "client-boundary-too-high"),
+    ).toBe(true);
   });
 });

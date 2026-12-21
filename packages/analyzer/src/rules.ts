@@ -1,7 +1,4 @@
-import {
-  isPublicEnvName,
-  severityFor,
-} from "./constants";
+import { isPublicEnvName, severityFor } from "./constants";
 import {
   isNextRequiredClientFile,
   isRouteEntry,
@@ -46,9 +43,7 @@ function firstSignalLoc(mod: ParsedModule): Location {
     ...signals.browserGlobals,
     ...signals.classComponents,
   ];
-  const sorted = all.sort(
-    (a, b) => a.line - b.line || a.column - b.column,
-  );
+  const sorted = all.sort((a, b) => a.line - b.line || a.column - b.column);
   return sorted[0] ?? { line: 1, column: 1, endLine: 1, endColumn: 1 };
 }
 
@@ -127,7 +122,11 @@ function serverImportInClient(graph: ModuleGraph): Finding[] {
   const out: Finding[] = [];
   for (const mod of graph.files.values()) {
     const kind = graph.kindByFile.get(mod.file);
-    if (kind !== "client-entry" && kind !== "client-inherited" && kind !== "shared") {
+    if (
+      kind !== "client-entry" &&
+      kind !== "client-inherited" &&
+      kind !== "shared"
+    ) {
       continue;
     }
     const chain = clientChain(graph, mod.file);
@@ -161,7 +160,8 @@ function serverImportInClient(graph: ModuleGraph): Finding[] {
 
     for (const env of mod.envAccesses) {
       if (isPublicEnvName(env.name)) continue;
-      const label = env.name === "*" ? "process.env[dynamic]" : `process.env.${env.name}`;
+      const label =
+        env.name === "*" ? "process.env[dynamic]" : `process.env.${env.name}`;
       out.push(
         finding(
           "server-import-in-client",
@@ -203,7 +203,14 @@ function nonSerializableProp(graph: ModuleGraph): Finding[] {
     if (mod.directive === "use client") continue;
 
     for (const jsx of mod.jsxUsages) {
-      if (!isClientComponentModule(graph, mod.file, jsx.tagSpecifier, jsx.tagImportedName)) {
+      if (
+        !isClientComponentModule(
+          graph,
+          mod.file,
+          jsx.tagSpecifier,
+          jsx.tagImportedName,
+        )
+      ) {
         continue;
       }
       for (const prop of jsx.props) {

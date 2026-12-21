@@ -29,7 +29,11 @@ export interface RunResult {
 }
 
 function cliVersion(): string {
-  const pkgPath = join(dirname(fileURLToPath(import.meta.url)), "..", "package.json");
+  const pkgPath = join(
+    dirname(fileURLToPath(import.meta.url)),
+    "..",
+    "package.json",
+  );
   const pkg = JSON.parse(readFileSync(pkgPath, "utf8")) as { version: string };
   return pkg.version;
 }
@@ -52,7 +56,10 @@ function gitIncludeFiles(
 
 function runCheck(flags: ParsedCli, cwd: string): RunResult {
   const target = resolveAnalyzeTarget(flags.pathArg, cwd);
-  const includePrefixes = prefixForTarget(target.projectRoot, target.targetPath);
+  const includePrefixes = prefixForTarget(
+    target.projectRoot,
+    target.targetPath,
+  );
   const gitFiles = gitIncludeFiles(flags, cwd, target.projectRoot);
   const includeFiles = intersect(target.includeFiles, gitFiles);
   const result = analyzeProject({
@@ -92,13 +99,19 @@ function runExplain(flags: ParsedCli, cwd: string): RunResult {
     projectRoot: target.projectRoot,
     framework: flags.framework,
   });
-  const stdout = flags.format === "json" ? toJson(explanation) : formatExplainText(explanation);
+  const stdout =
+    flags.format === "json"
+      ? toJson(explanation)
+      : formatExplainText(explanation);
   return { stdout, stderr: "", exitCode: 0 };
 }
 
 function runGraph(flags: ParsedCli, cwd: string): RunResult {
   const target = resolveAnalyzeTarget(flags.pathArg, cwd);
-  const includePrefixes = prefixForTarget(target.projectRoot, target.targetPath);
+  const includePrefixes = prefixForTarget(
+    target.projectRoot,
+    target.targetPath,
+  );
   const gitFiles = gitIncludeFiles(flags, cwd, target.projectRoot);
   const includeFiles = intersect(target.includeFiles, gitFiles);
   const graph = buildBoundaryGraph({
@@ -107,7 +120,8 @@ function runGraph(flags: ParsedCli, cwd: string): RunResult {
     includeFiles,
     includePrefixes: includePrefixes ? [includePrefixes] : undefined,
   });
-  const stdout = flags.format === "json" ? toJson(graph) : formatGraphText(graph);
+  const stdout =
+    flags.format === "json" ? toJson(graph) : formatGraphText(graph);
   return { stdout, stderr: "", exitCode: 0 };
 }
 
@@ -115,7 +129,8 @@ export function runCli(argv: string[], cwd: string): RunResult {
   try {
     const flags = parseCli(argv);
     if (flags.help) return { stdout: helpText(), stderr: "", exitCode: 0 };
-    if (flags.version) return { stdout: `${cliVersion()}\n`, stderr: "", exitCode: 0 };
+    if (flags.version)
+      return { stdout: `${cliVersion()}\n`, stderr: "", exitCode: 0 };
     if (flags.command === "check") return runCheck(flags, cwd);
     if (flags.command === "explain") return runExplain(flags, cwd);
     return runGraph(flags, cwd);

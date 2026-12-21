@@ -8,7 +8,9 @@ function byRule(findings: Finding[], ruleId: RuleId): Finding[] {
 }
 
 function filesFor(findings: Finding[], ruleId: RuleId): string[] {
-  return byRule(findings, ruleId).map((f) => f.file).sort();
+  return byRule(findings, ruleId)
+    .map((f) => f.file)
+    .sort();
 }
 
 describe("Next.js App Router rules", () => {
@@ -21,7 +23,9 @@ describe("Next.js App Router rules", () => {
     expect(result.version).toBe(1);
     expect(result.framework).toBe("next");
     expect(result.filesAnalyzed).toBeGreaterThan(0);
-    expect(result.summary.error + result.summary.warning).toBe(result.findings.length);
+    expect(result.summary.error + result.summary.warning).toBe(
+      result.findings.length,
+    );
     for (const f of result.findings) {
       expect(f.file).toBeTruthy();
       expect(f.line).toBeGreaterThan(0);

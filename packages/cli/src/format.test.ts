@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AnalysisResult } from "@rsc-boundary/analyzer";
-import {
-  formatFindingsText,
-  formatSarif,
-  shouldFail,
-  toJson,
-} from "./format";
+import { formatFindingsText, formatSarif, shouldFail, toJson } from "./format";
 
 const sample: AnalysisResult = {
   version: 1,
@@ -78,20 +73,30 @@ describe("formatters", () => {
     expect(sarif.runs[0]?.results[0]?.ruleId).toBe("missing-use-client");
     expect(sarif.runs[0]?.results[0]?.level).toBe("error");
     expect(
-      sarif.runs[0]?.results[0]?.locations[0]?.physicalLocation.artifactLocation.uri,
+      sarif.runs[0]?.results[0]?.locations[0]?.physicalLocation.artifactLocation
+        .uri,
     ).toBe("app/button.tsx");
     expect(
-      sarif.runs[0]?.results[0]?.locations[0]?.physicalLocation.region.startLine,
+      sarif.runs[0]?.results[0]?.locations[0]?.physicalLocation.region
+        .startLine,
     ).toBe(4);
   });
 
   it("shouldFail respects --fail-on", () => {
     expect(shouldFail(sample, "error")).toBe(true);
     expect(shouldFail(sample, "warning")).toBe(true);
-    const warningsOnly = { ...sample, findings: sample.findings.slice(1), summary: { error: 0, warning: 1 } };
+    const warningsOnly = {
+      ...sample,
+      findings: sample.findings.slice(1),
+      summary: { error: 0, warning: 1 },
+    };
     expect(shouldFail(warningsOnly, "error")).toBe(false);
     expect(shouldFail(warningsOnly, "warning")).toBe(true);
-    const clean = { ...sample, findings: [], summary: { error: 0, warning: 0 } };
+    const clean = {
+      ...sample,
+      findings: [],
+      summary: { error: 0, warning: 0 },
+    };
     expect(shouldFail(clean, "warning")).toBe(false);
   });
 });

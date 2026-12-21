@@ -44,9 +44,15 @@ describe("parseCli", () => {
 
   it("rejects unknown commands and bad enums", () => {
     expect(() => parseCli(["lint"])).toThrow(/Unknown command/);
-    expect(() => parseCli(["check", "--framework", "nuxt"])).toThrow(/Invalid --framework/);
-    expect(() => parseCli(["check", "--format", "xml"])).toThrow(/Invalid --format/);
-    expect(() => parseCli(["explain", "a.tsx", "--format", "sarif"])).toThrow(/sarif/);
+    expect(() => parseCli(["check", "--framework", "nuxt"])).toThrow(
+      /Invalid --framework/,
+    );
+    expect(() => parseCli(["check", "--format", "xml"])).toThrow(
+      /Invalid --format/,
+    );
+    expect(() => parseCli(["explain", "a.tsx", "--format", "sarif"])).toThrow(
+      /sarif/,
+    );
   });
 
   it("returns help and version without requiring a command", () => {
