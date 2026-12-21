@@ -85,24 +85,49 @@ pnpm remove rsc-boundary && pnpm add @rsc-boundary/start
 
 ## Packages
 
-| Package                                 | Description                                                                        |
-| --------------------------------------- | ---------------------------------------------------------------------------------- |
-| [`@rsc-boundary/core`](packages/core)   | Framework-agnostic: fiber walk, highlighting engine, devtools UI, adapter contract |
-| [`@rsc-boundary/next`](packages/next)   | Next.js App Router adapter + `RscBoundaryProvider`                                 |
-| [`@rsc-boundary/start`](packages/start) | TanStack Start adapter + `RscBoundaryProvider`                                     |
+| Package                                       | Description                                                                        |
+| --------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [`@rsc-boundary/core`](packages/core)         | Framework-agnostic: fiber walk, highlighting engine, devtools UI, adapter contract |
+| [`@rsc-boundary/next`](packages/next)         | Next.js App Router adapter + `RscBoundaryProvider`                                 |
+| [`@rsc-boundary/start`](packages/start)       | TanStack Start adapter + `RscBoundaryProvider`                                     |
+| [`@rsc-boundary/analyzer`](packages/analyzer) | Static, build-free server/client boundary analyzer                                 |
+| [`@rsc-boundary/cli`](packages/cli)           | `rsc-boundary` CLI: `check`, `explain`, `graph`, `hook`, `init-hooks`              |
 
 For behavior details, optional APIs (`RscDevtools`, explicit server markers), architecture, and limitations, read the per-package READMEs.
 
-## Agent skill (`install`)
+## Static audit (CLI)
 
-This repo includes coding-agent skills that walk through the integration steps:
+Coding agents and CI can audit boundaries without a browser. From an App Router or TanStack Start app:
 
-- **Next.js:** [`skills/install-next`](skills/install-next)
-- **TanStack Start:** [`skills/install-start`](skills/install-start)
+```bash
+pnpm add -D @rsc-boundary/cli
+rsc-boundary check
+rsc-boundary check --changed --json
+rsc-boundary explain app/components/button.tsx
+rsc-boundary graph --json
+```
+
+Install Claude Code and Cursor hooks (idempotent merge into `.claude/settings.json` and `.cursor/hooks.json`):
+
+```bash
+rsc-boundary init-hooks
+rsc-boundary init-hooks --dry-run
+```
+
+See [`packages/cli/README.md`](packages/cli/README.md) for `hook` targets, flags, and JSON shapes.
+
+## Agent skills
+
+This repo includes coding-agent skills:
+
+- **Install (Next.js):** [`skills/install-next`](skills/install-next)
+- **Install (TanStack Start):** [`skills/install-start`](skills/install-start)
+- **Audit boundaries:** [`skills/audit-rsc-boundaries`](skills/audit-rsc-boundaries)
 
 ```bash
 npx skills add foxted/rsc-boundary --skill install-next
 npx skills add foxted/rsc-boundary --skill install-start
+npx skills add foxted/rsc-boundary --skill audit-rsc-boundaries
 ```
 
 ## Contributing

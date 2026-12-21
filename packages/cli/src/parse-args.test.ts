@@ -53,6 +53,50 @@ describe("parseCli", () => {
     expect(() => parseCli(["explain", "a.tsx", "--format", "sarif"])).toThrow(
       /sarif/,
     );
+    expect(() => parseCli(["hook"])).toThrow(/hook requires a target/);
+    expect(() => parseCli(["hook", "nope"])).toThrow(/Unknown hook target/);
+    expect(() => parseCli(["init-hooks", "--agent", "copilot"])).toThrow(
+      /Invalid --agent/,
+    );
+    expect(() => parseCli(["init-hooks", "--mode", "pre-commit"])).toThrow(
+      /Invalid --mode/,
+    );
+  });
+
+  it("parses hook and init-hooks flags", () => {
+    const hook = parseCli([
+      "hook",
+      "cursor-after-edit",
+      "--cwd",
+      "./app",
+      "--framework",
+      "next",
+      "--fail-on",
+      "warning",
+      "--block",
+    ]);
+    expect(hook.command).toBe("hook");
+    expect(hook.hookTarget).toBe("cursor-after-edit");
+    expect(hook.cwdFlag).toBe("./app");
+    expect(hook.framework).toBe("next");
+    expect(hook.failOn).toBe("warning");
+    expect(hook.block).toBe(true);
+
+    const init = parseCli([
+      "init-hooks",
+      "--agent",
+      "claude",
+      "--mode",
+      "post-edit",
+      "--dry-run",
+      "--command",
+      "pnpm exec rsc-boundary",
+    ]);
+    expect(init.command).toBe("init-hooks");
+    expect(init.agent).toBe("claude");
+    expect(init.hookMode).toBe("post-edit");
+    expect(init.dryRun).toBe(true);
+    expect(init.binCommand).toBe("pnpm exec rsc-boundary");
   });
 
   it("returns help and version without requiring a command", () => {
