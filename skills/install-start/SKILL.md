@@ -109,7 +109,7 @@ import { RscServerBoundaryMarker } from "@rsc-boundary/start";
 // In a server-rendered component:
 <RscServerBoundaryMarker label="HeroSection">
   <section>...</section>
-</RscServerBoundaryMarker>
+</RscServerBoundaryMarker>;
 ```
 
 ## 5. Verify

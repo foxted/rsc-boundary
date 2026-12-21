@@ -15,9 +15,7 @@ export function ServerStaticBlock({
 }: ServerStaticBlockProps) {
   const body = (
     <div className="rounded-xl border border-border bg-muted/40 p-4">
-      <p className="text-sm font-medium text-foreground">
-        Server-only subtree
-      </p>
+      <p className="text-sm font-medium text-foreground">Server-only subtree</p>
       <p className="mt-1 text-sm text-muted">
         This card is a separate module with no client components inside. With{" "}
         <code className="rounded bg-muted px-1 py-0.5 text-xs">

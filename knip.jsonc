@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  // Named exports used only inside their own file should not fail CI.
+  "ignoreExportsUsedInFile": true,
+  "workspaces": {
+    "apps/web": {
+      // PostCSS config is type-imported via JSDoc.
+      "ignoreDependencies": ["postcss-load-config"],
+    },
+    "packages/core": {},
+    "packages/next": {},
+    "packages/start": {},
+    "playgrounds/next": {},
+    "playgrounds/start": {
+      // File-based routes are imported via generated routeTree.
+      "entry": ["app/router.tsx", "app/routes/**/*.tsx"],
+    },
+    "config/typescript-config": {
+      // JSON-only shared tsconfig package; no JS/TS entry points.
+      "entry": ["*.json"],
+    },
+  },
+}

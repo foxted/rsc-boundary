@@ -30,8 +30,19 @@ export function ArticlesSection({ articles }: ArticlesSectionProps) {
         <div className="search-box search-box-inline">
           <span className="search-icon" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M10 10L14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              <circle
+                cx="6.5"
+                cy="6.5"
+                r="4.5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M10 10L14 14"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
             </svg>
           </span>
           <input
@@ -53,10 +64,15 @@ export function ArticlesSection({ articles }: ArticlesSectionProps) {
             <article key={article.id} className="post-card">
               <div className="tag-list">
                 {article.tags.map((tag) => (
-                  <span key={tag} className="tag">{tag}</span>
+                  <span key={tag} className="tag">
+                    {tag}
+                  </span>
                 ))}
               </div>
-              <Link href={`/articles/${article.id}`} className="post-title-link">
+              <Link
+                href={`/articles/${article.id}`}
+                className="post-title-link"
+              >
                 <h3 className="post-title">{article.title}</h3>
               </Link>
               <p className="post-excerpt">{article.excerpt}</p>

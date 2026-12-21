@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
-import { createRootRoute, Outlet, Scripts, HeadContent } from "@tanstack/react-router";
+import {
+  createRootRoute,
+  Outlet,
+  Scripts,
+  HeadContent,
+} from "@tanstack/react-router";
 import { RscBoundaryProvider } from "@rsc-boundary/start";
 import "../styles.css";
 

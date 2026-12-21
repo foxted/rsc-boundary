@@ -4,7 +4,8 @@ import "./globals.css";
 
 export const metadata = {
   title: "DevPulse — Next.js Playground",
-  description: "RSC Boundary demo: a realistic Next.js App Router app showing server vs client regions.",
+  description:
+    "RSC Boundary demo: a realistic Next.js App Router app showing server vs client regions.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

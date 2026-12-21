@@ -26,14 +26,21 @@ import {
   type MouseEvent,
 } from "react";
 
-import type { ClientComponentInfo, FrameworkAdapter, ServerRegionInfo } from "../types";
+import type {
+  ClientComponentInfo,
+  FrameworkAdapter,
+  ServerRegionInfo,
+} from "../types";
 import { scanFiberTreeWithFibers, getServerRegions } from "../fiber-utils";
 import {
   applyHighlights,
   removeHighlights,
   observeDomChanges,
 } from "../highlight";
-import { clientComponentListEqual, serverRegionsEqual } from "./devtools-compare";
+import {
+  clientComponentListEqual,
+  serverRegionsEqual,
+} from "./devtools-compare";
 import { Panel } from "./devtools-panel";
 import { Pill } from "./devtools-pill";
 
@@ -114,7 +121,10 @@ export function RscDevtools({ adapter }: RscDevtoolsProps) {
   return (
     <>
       {panelOpen && active && (
-        <Panel clientComponents={clientComponents} serverRegions={serverRegions} />
+        <Panel
+          clientComponents={clientComponents}
+          serverRegions={serverRegions}
+        />
       )}
       <Pill
         active={active}

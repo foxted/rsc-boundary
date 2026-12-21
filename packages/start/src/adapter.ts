@@ -54,6 +54,5 @@ export const startAdapter: FrameworkAdapter = {
     document.documentElement,
   ],
 
-  resolveScanContainer: () =>
-    document.getElementById("root") ?? document.body,
+  resolveScanContainer: () => document.getElementById("root") ?? document.body,
 };

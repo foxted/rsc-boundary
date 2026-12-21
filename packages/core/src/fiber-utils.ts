@@ -22,7 +22,11 @@
 import { RSC_DEVTOOLS_DATA_ATTR, SERVER_BOUNDARY_DATA_ATTR } from "./constants";
 import { formatHostFallbackLabel } from "./host-label";
 import { collectDebugServerRegions } from "./rsc-debug-info";
-import type { ClientComponentInfo, FrameworkAdapter, ServerRegionInfo } from "./types";
+import type {
+  ClientComponentInfo,
+  FrameworkAdapter,
+  ServerRegionInfo,
+} from "./types";
 import type { FiberWithDom } from "./rsc-debug-info";
 
 /**
@@ -149,7 +153,10 @@ function isUserComponent(fiber: Fiber, adapter: FrameworkAdapter): boolean {
  * Stops at the first HostComponent layer — does not recurse into
  * child components.
  */
-function getRootDomNodes(fiber: Fiber, adapter: FrameworkAdapter): HTMLElement[] {
+function getRootDomNodes(
+  fiber: Fiber,
+  adapter: FrameworkAdapter,
+): HTMLElement[] {
   const nodes: HTMLElement[] = [];
 
   function collect(f: Fiber | null): void {
@@ -160,7 +167,11 @@ function getRootDomNodes(fiber: Fiber, adapter: FrameworkAdapter): HTMLElement[]
     }
     // Skip into child component fibers but only collect their DOM if
     // they are NOT themselves user components (which get their own entry).
-    if (COMPONENT_TAGS.has(f.tag) && f !== fiber && isUserComponent(f, adapter)) {
+    if (
+      COMPONENT_TAGS.has(f.tag) &&
+      f !== fiber &&
+      isUserComponent(f, adapter)
+    ) {
       return; // this child component will be reported separately
     }
     collect(f.child);
@@ -259,18 +270,6 @@ export function scanFiberTreeWithFibers(
   return components;
 }
 
-/**
- * Scan the React fiber tree and return all user-defined client components
- * with their root DOM nodes.
- *
- * Thin wrapper around `scanFiberTreeWithFibers` that discards the raw fibers.
- * Prefer `scanFiberTreeWithFibers` when you also need Server Component name
- * detection via `_debugInfo`.
- */
-export function scanFiberTree(adapter: FrameworkAdapter): ClientComponentInfo[] {
-  return scanFiberTreeWithFibers(adapter).map(({ info }) => info);
-}
-
 function isInsideClientBoundary(
   el: HTMLElement,
   clientRoots: ReadonlySet<HTMLElement>,
@@ -322,8 +321,7 @@ function collectExplicitServerRegions(): ServerRegionInfo[] {
     if (isInsideDevtools(el)) continue;
     const raw = el.getAttribute(SERVER_BOUNDARY_DATA_ATTR) ?? "";
     const name = raw.trim();
-    const displayLabel =
-      name.length > 0 ? name : hostFallbackLabel(el);
+    const displayLabel = name.length > 0 ? name : hostFallbackLabel(el);
     regions.push({
       element: el,
       displayLabel,
@@ -391,9 +389,7 @@ function collectHeuristicServerRegions(
   for (const el of filtered) {
     const parent = el.parentElement;
     const parentIn =
-      parent !== null &&
-      parent !== container &&
-      filtered.has(parent);
+      parent !== null && parent !== container && filtered.has(parent);
     if (!parentIn) {
       roots.push(el);
     }
@@ -430,8 +426,7 @@ export function getServerRegions(
   const explicitRoots = new Set(explicit.map((r) => r.element));
 
   // Determine whether the caller passed the richer fiber-aware array.
-  const hasFibers =
-    clients.length > 0 && "fiber" in (clients[0] as object);
+  const hasFibers = clients.length > 0 && "fiber" in (clients[0] as object);
 
   let debugRegions: ServerRegionInfo[] = [];
   if (hasFibers) {
