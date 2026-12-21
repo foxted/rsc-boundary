@@ -8,9 +8,7 @@ import {
 } from "./security-headers";
 
 function directive(csp: string, name: string): string {
-  const match = csp
-    .split("; ")
-    .find((part) => part.startsWith(`${name} `));
+  const match = csp.split("; ").find((part) => part.startsWith(`${name} `));
 
   if (!match) {
     throw new Error(`Missing CSP directive: ${name}`);
@@ -75,7 +73,9 @@ describe("getSecurityHeaders", () => {
       getSecurityHeaders().map((header) => [header.key, header.value]),
     );
 
-    expect(map["Content-Security-Policy"]).toBe(getContentSecurityPolicy(false));
+    expect(map["Content-Security-Policy"]).toBe(
+      getContentSecurityPolicy(false),
+    );
     expect(map["X-Content-Type-Options"]).toBe("nosniff");
     expect(map["Referrer-Policy"]).toBe("strict-origin-when-cross-origin");
     expect(map["X-Frame-Options"]).toBe("DENY");
