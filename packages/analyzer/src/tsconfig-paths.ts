@@ -65,9 +65,9 @@ export function loadTsconfigPaths(projectRoot: string): TsconfigPaths {
 
   for (const [pattern, targets] of Object.entries(paths)) {
     const hasWildcard = pattern.includes("*");
-    const prefix = hasWildcard ? pattern.replace("*", "") : pattern;
+    const prefix = hasWildcard ? pattern.replaceAll("*", "") : pattern;
     const resolvedTargets = (targets ?? []).map((target) => {
-      const withoutStar = target.replace("*", "");
+      const withoutStar = target.replaceAll("*", "");
       const from = baseUrl ?? configDir;
       return resolve(from, withoutStar);
     });
