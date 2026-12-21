@@ -1,0 +1,10 @@
+{
+  "$schema": "https://v2-9-6.turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "src/**", "vitest.config.ts", "../analyzer/test/**"]
+    }
+  }
+}
