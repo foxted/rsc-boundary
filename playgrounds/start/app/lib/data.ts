@@ -63,7 +63,8 @@ export const articles: Article[] = [
   },
   {
     id: "partial-prerender",
-    title: "Partial Prerendering: The Architecture Shift You've Been Waiting For",
+    title:
+      "Partial Prerendering: The Architecture Shift You've Been Waiting For",
     excerpt:
       "PPR in Next.js lets you combine static shells with dynamic streaming content at the route level. Here's everything you need to know to adopt it today.",
     author: { name: "Jordan Ellis", initials: "JE" },
@@ -83,7 +84,12 @@ export const siteStats = {
 };
 
 export const teamMembers = [
-  { name: "Jordan Ellis", role: "Editor in Chief", initials: "JE", color: "#c7d2fe" },
+  {
+    name: "Jordan Ellis",
+    role: "Editor in Chief",
+    initials: "JE",
+    color: "#c7d2fe",
+  },
   { name: "Maya Chen", role: "Staff Writer", initials: "MC", color: "#d1fae5" },
   { name: "Sam Park", role: "DX Engineer", initials: "SP", color: "#fde68a" },
   { name: "Priya Nair", role: "Design Lead", initials: "PN", color: "#fce7f3" },

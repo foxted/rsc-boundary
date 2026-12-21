@@ -1,12 +1,7 @@
 "use client";
 
 import posthog from "posthog-js";
-import {
-  useCallback,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useSyncExternalStore, type ReactNode } from "react";
 
 const STORAGE_KEY = "rsc-boundary-docs-framework";
 const FRAMEWORK_CHANGE_EVENT = "rsc-boundary-framework-change";
@@ -25,22 +20,36 @@ interface FrameworkTabsProps {
   label?: string;
 }
 
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener(FRAMEWORK_CHANGE_EVENT, onStoreChange);
+  window.addEventListener("storage", onStoreChange);
+  return () => {
+    window.removeEventListener(FRAMEWORK_CHANGE_EVENT, onStoreChange);
+    window.removeEventListener("storage", onStoreChange);
+  };
+}
+
+function getSnapshot(): FrameworkTabId {
+  const stored = window.localStorage.getItem(STORAGE_KEY);
+  return stored === "start" ? "start" : "next";
+}
+
+function getServerSnapshot(): FrameworkTabId {
+  return "next";
+}
+
 export function FrameworkTabs({
   next,
   start,
   label = "Framework",
 }: FrameworkTabsProps) {
-  const [framework, setFramework] = useState<FrameworkTabId>("next");
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "next" || stored === "start") {
-      setFramework(stored);
-    }
-  }, []);
+  const framework = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
 
   const setAndPersist = useCallback((id: FrameworkTabId) => {
-    setFramework(id);
     window.localStorage.setItem(STORAGE_KEY, id);
     window.dispatchEvent(
       new CustomEvent<FrameworkTabId>(FRAMEWORK_CHANGE_EVENT, { detail: id }),
@@ -48,26 +57,10 @@ export function FrameworkTabs({
     posthog.capture("framework_selected", { framework: id });
   }, []);
 
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const ce = e as CustomEvent<FrameworkTabId>;
-      const detail = ce.detail;
-      if (detail === "next" || detail === "start") {
-        setFramework(detail);
-      }
-    };
-    window.addEventListener(FRAMEWORK_CHANGE_EVENT, handler);
-    return () => window.removeEventListener(FRAMEWORK_CHANGE_EVENT, handler);
-  }, []);
-
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-zinc-50 dark:bg-zinc-950 not-prose">
       <div className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">
-        <div
-          className="flex flex-wrap gap-1"
-          role="tablist"
-          aria-label={label}
-        >
+        <div className="flex flex-wrap gap-1" role="tablist" aria-label={label}>
           {TABS.map((tab) => {
             const selected = tab.id === framework;
             return (

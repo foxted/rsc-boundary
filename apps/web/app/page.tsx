@@ -95,16 +95,10 @@ export default function HomePage() {
             <FrameworkTabs
               label="Package to install"
               next={
-                <PackageInstall
-                  embedded
-                  packageName="@rsc-boundary/next"
-                />
+                <PackageInstall embedded packageName="@rsc-boundary/next" />
               }
               start={
-                <PackageInstall
-                  embedded
-                  packageName="@rsc-boundary/start"
-                />
+                <PackageInstall embedded packageName="@rsc-boundary/start" />
               }
             />
             <p className="mt-3 text-center text-xs text-muted">

@@ -148,20 +148,22 @@ export default function DocsExamplesPage() {
         </h1>
         <p className="mt-4 text-muted">
           Each pattern below mixes{" "}
-          <strong className="text-foreground">Server Component</strong> modules (no{" "}
+          <strong className="text-foreground">Server Component</strong> modules
+          (no{" "}
           <code className="rounded bg-muted px-1 py-0.5 text-xs">
             &quot;use client&quot;
           </code>
           ) with <strong className="text-foreground">Client Components</strong>.{" "}
-          <strong className="text-foreground">Blue and orange outlines</strong> on this
-          page are{" "}
-          <strong className="text-foreground">static illustrations</strong> (same
-          colors as the real devtools)—they are not fiber-based detection. Add{" "}
+          <strong className="text-foreground">Blue and orange outlines</strong>{" "}
+          on this page are{" "}
+          <strong className="text-foreground">static illustrations</strong>{" "}
+          (same colors as the real devtools)—they are not fiber-based detection.
+          Add{" "}
           <code className="rounded bg-muted px-1 py-0.5 text-xs">
             RscBoundaryProvider
           </code>{" "}
-          to your app and run your dev server for the interactive pill, panel, and
-          live highlights.
+          to your app and run your dev server for the interactive pill, panel,
+          and live highlights.
         </p>
       </div>
 
@@ -173,8 +175,8 @@ export default function DocsExamplesPage() {
           Server-only block
         </h2>
         <p className="text-muted">
-          A small module that renders only on the server, with no client children.
-          The outline mimics an explicit server region; the code uses{" "}
+          A small module that renders only on the server, with no client
+          children. The outline mimics an explicit server region; the code uses{" "}
           <code className="rounded bg-muted px-1 py-0.5 text-xs">
             RscServerBoundaryMarker
           </code>{" "}
@@ -210,9 +212,12 @@ export default function DocsExamplesPage() {
           Server shell + counter island
         </h2>
         <p className="text-muted">
-          The demo component is defined in a server file: an explicit marker wraps the
-          shell; static copy sits next to a client{" "}
-          <code className="mx-1 rounded bg-muted px-1 py-0.5 text-xs">Counter</code>.
+          The demo component is defined in a server file: an explicit marker
+          wraps the shell; static copy sits next to a client{" "}
+          <code className="mx-1 rounded bg-muted px-1 py-0.5 text-xs">
+            Counter
+          </code>
+          .
         </p>
         <ServerCounterDemo illustrativeBoundaryChrome />
         <div className="not-prose">
@@ -237,7 +242,10 @@ export default function DocsExamplesPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 id="accordion" className="scroll-mt-24 text-xl font-semibold text-foreground">
+        <h2
+          id="accordion"
+          className="scroll-mt-24 text-xl font-semibold text-foreground"
+        >
           Server data + accordion (client)
         </h2>
         <p className="text-muted">
@@ -274,8 +282,8 @@ export default function DocsExamplesPage() {
           Server list + client filter
         </h2>
         <p className="text-muted">
-          The searchable list source is defined on the server; filtering runs in the
-          client without a round trip.
+          The searchable list source is defined on the server; filtering runs in
+          the client without a round trip.
         </p>
         <ServerSearchDemo illustrativeBoundaryChrome />
         <div className="not-prose">
@@ -308,8 +316,9 @@ export default function DocsExamplesPage() {
         </h2>
         <p className="text-muted">
           The first block uses a marker; the second has no marker so development
-          devtools can show a <strong className="text-foreground">~</strong> heuristic
-          region. Below, the static outlines show both styles side by side.
+          devtools can show a <strong className="text-foreground">~</strong>{" "}
+          heuristic region. Below, the static outlines show both styles side by
+          side.
         </p>
         <ServerHybridDemo illustrativeBoundaryChrome />
         <div className="not-prose">

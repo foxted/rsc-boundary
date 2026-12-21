@@ -8,17 +8,18 @@ Monorepo for **RSC Boundary**: tooling that visualizes the boundary between **Re
 
 ## Layout
 
-| Path | Role |
-| ---- | ---- |
-| `packages/core` | `@rsc-boundary/core` — framework-agnostic: fiber walk, highlights, devtools UI, `FrameworkAdapter` contract. |
-| `packages/next` | `@rsc-boundary/next` — Next.js App Router adapter + `RscBoundaryProvider`. |
-| `packages/start` | `@rsc-boundary/start` — TanStack Start adapter + `RscBoundaryProvider`. |
-| `apps/web` | Next.js app: marketing, docs snippets, interactive examples. Depends on `@rsc-boundary/next` via `workspace:*`. |
-| `playgrounds/next` | Minimal Next.js 16 App Router app that smoke-tests `@rsc-boundary/next`. Private, not published. |
-| `playgrounds/start` | Minimal TanStack Start app that smoke-tests `@rsc-boundary/start`. Private, not published. |
-| `config/eslint-config`, `config/typescript-config` | Shared ESLint and TypeScript configs (`@repo/eslint-config`, `@repo/typescript-config`). |
+| Path                       | Role                                                                                                            |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `packages/core`            | `@rsc-boundary/core` — framework-agnostic: fiber walk, highlights, devtools UI, `FrameworkAdapter` contract.    |
+| `packages/next`            | `@rsc-boundary/next` — Next.js App Router adapter + `RscBoundaryProvider`.                                      |
+| `packages/start`           | `@rsc-boundary/start` — TanStack Start adapter + `RscBoundaryProvider`.                                         |
+| `apps/web`                 | Next.js app: marketing, docs snippets, interactive examples. Depends on `@rsc-boundary/next` via `workspace:*`. |
+| `playgrounds/next`         | Minimal Next.js 16 App Router app that smoke-tests `@rsc-boundary/next`. Private, not published.                |
+| `playgrounds/start`        | Minimal TanStack Start app that smoke-tests `@rsc-boundary/start`. Private, not published.                      |
+| `config/typescript-config` | Shared TypeScript configs (`@repo/typescript-config`).                                                          |
 
 **Rule of thumb:**
+
 - Framework-agnostic detection / highlight logic → `packages/core`.
 - Next.js-specific adapter changes (internals list, root element) → `packages/next`.
 - TanStack Start-specific adapter changes → `packages/start`.
@@ -34,26 +35,42 @@ Monorepo for **RSC Boundary**: tooling that visualizes the boundary between **Re
 
 ```bash
 pnpm install
-pnpm dev          # turbo run dev
-pnpm build        # turbo run build
-pnpm lint         # turbo run lint
-pnpm check-types  # turbo run check-types
+pnpm dev           # turbo run dev
+pnpm build         # turbo run build
+pnpm lint          # oxlint (see .oxlintrc.json)
+pnpm format        # prettier --write .
+pnpm format:check  # prettier --check .
+pnpm knip          # unused files, exports, and dependencies
+pnpm check-types   # turbo run check-types
+pnpm test          # Vitest via turbo
 ```
 
 Run a single workspace with `pnpm --filter <name> <script>` (e.g. `pnpm --filter web dev`).
+
+CI (`.github/workflows/ci.yml`) runs gitleaks, then `pnpm lint`, `format:check`, `check-types`, `knip`, `test`, and `build`. Action versions are pinned to full commit SHAs. `pnpm install` in CI uses `--frozen-lockfile --ignore-scripts`.
 
 ## Conventions for this project
 
 - **Server vs client:** Be explicit: `"use client"` only where needed. Library code that must run on the client should be isolated and documented (entry points, dev-only imports). Avoid pulling client-only modules into RSC entry paths.
 - **Public API:** Export a small, stable surface from each package (e.g. main entry in `package.json` `exports`). Internals stay unexported or under `/internal` if you split files.
 - **Dependencies:** Prefer peer dependencies for `react`, `react-dom`, `next`, and `@tanstack/react-start` in the library with ranges aligned to the app; avoid pinning app-only deps inside the package unless necessary.
-- **Quality:** Match existing ESLint and TS configs; no `any` without justification. Prefer named exports unless the repo already uses a default for a specific entry.
-- **Testing:** When tests exist, use **Vitest** for unit/integration and **Playwright** for E2E if/when added—follow existing project scripts.
+- **Quality:** Match oxlint and TypeScript configs; no `any` without justification. Prefer named exports unless the repo already uses a default for a specific entry.
+- **Testing:** When tests exist, use **Vitest** for unit/integration and **Playwright** for E2E if/when added. Follow existing project scripts.
+
+## Engineering rules
+
+These apply to all work in this repo:
+
+- **Do not add unnecessary `useEffect`.** Prefer derived state, event handlers, and CSS/`style` props. Effects are for subscriptions, observers, and true mount/unmount cleanup only.
+- **Forms:** use `react-hook-form` with a `zod` schema. Do not invent ad-hoc form state.
+- **Mutations:** prefer Route Handlers / API routes over Server Actions.
+- **Never use Blocks** (Vercel Blocks or similar block-kit UI generators).
+- **Never merge pull requests or publish packages without explicit human approval.** Open a PR for review and stop there unless asked to merge or release.
 
 ## AI workflow
 
 1. Read the **nearest** `package.json` and `tsconfig` for the package you're editing.
-2. After substantive edits, run **`pnpm lint`** and **`pnpm check-types`** from the root (or the relevant `--filter`).
+2. After substantive edits, run **`pnpm lint`**, **`pnpm format:check`**, **`pnpm knip`**, and **`pnpm check-types`** from the root (or the relevant `--filter` for types).
 3. Prefer **small PR-sized diffs**: one concern per change (e.g. "highlight styles" vs "playground route").
 4. Do **not** add unsolicited root-level docs or refactor unrelated packages.
 

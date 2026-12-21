@@ -1,12 +1,7 @@
-import { useEffect, useRef, type MouseEvent } from "react";
+import { type CSSProperties, type MouseEvent } from "react";
 
 import { RSC_DEVTOOLS_DATA_ATTR } from "../constants";
-import {
-  COLORS,
-  PILL_STYLES,
-  PILL_ACTIVE_STYLES,
-  applyStyles,
-} from "../styles";
+import { COLORS, PILL_STYLES, PILL_ACTIVE_STYLES } from "../styles";
 
 export interface PillProps {
   active: boolean;
@@ -21,21 +16,16 @@ export function Pill({
   onPanelToggle,
   clientCount,
 }: PillProps) {
-  const pillRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!pillRef.current) return;
-    applyStyles(pillRef.current, PILL_STYLES);
-    if (active) {
-      applyStyles(pillRef.current, PILL_ACTIVE_STYLES as Record<string, string>);
-    }
-  }, [active]);
-
   return (
     <button
-      ref={pillRef}
       type="button"
       onClick={onToggle}
+      style={
+        {
+          ...PILL_STYLES,
+          ...(active ? PILL_ACTIVE_STYLES : {}),
+        } as CSSProperties
+      }
       {...{ [RSC_DEVTOOLS_DATA_ATTR]: "" }}
       aria-label="Toggle RSC Boundary highlighting"
       title="Toggle RSC Boundary highlighting"

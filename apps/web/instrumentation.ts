@@ -53,8 +53,12 @@ export const onRequestError = async (
     return;
   }
 
-  await posthog.captureException(err, distinctIdFromCookie(request.headers.cookie), {
-    path: request.path,
-    method: request.method,
-  });
+  await posthog.captureException(
+    err,
+    distinctIdFromCookie(request.headers.cookie),
+    {
+      path: request.path,
+      method: request.method,
+    },
+  );
 };
