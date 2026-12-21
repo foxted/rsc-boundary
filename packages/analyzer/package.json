@@ -1,0 +1,42 @@
+{
+  "name": "@rsc-boundary/analyzer",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Static RSC server/client boundary analyzer for Next.js App Router and TanStack Start.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/foxted/rsc-boundary.git",
+    "directory": "packages/analyzer"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^25.8.0",
+    "tsup": "^8.5.1",
+    "vitest": "^4.1.0"
+  }
+}

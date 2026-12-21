@@ -10,6 +10,11 @@
     "packages/core": {},
     "packages/next": {},
     "packages/start": {},
+    "packages/analyzer": {
+      // Fixture apps are scanned by tests, not imported as modules.
+      "ignore": ["test/fixtures/**"],
+    },
+    "packages/cli": {},
     "playgrounds/next": {},
     "playgrounds/start": {
       // File-based routes are imported via generated routeTree.
