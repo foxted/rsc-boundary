@@ -45,12 +45,8 @@ export default function DocsApiPage() {
       <div className="not-prose">
         <FrameworkTabs
           label="Import from"
-          next={
-            <CodeBlock embedded code={importSnippetNext} lang="tsx" />
-          }
-          start={
-            <CodeBlock embedded code={importSnippetStart} lang="tsx" />
-          }
+          next={<CodeBlock embedded code={importSnippetNext} lang="tsx" />}
+          start={<CodeBlock embedded code={importSnippetStart} lang="tsx" />}
         />
       </div>
 
@@ -62,8 +58,8 @@ export default function DocsApiPage() {
           <code className="text-lg">RscBoundaryProvider</code>
         </h2>
         <p className="mt-2 text-muted">
-          Server Component. Wrap <code>children</code> once at the root (Next.js:{" "}
-          <code>app/layout.tsx</code>; TanStack Start:{" "}
+          Server Component. Wrap <code>children</code> once at the root
+          (Next.js: <code>app/layout.tsx</code>; TanStack Start:{" "}
           <code>app/routes/__root.tsx</code>).
         </p>
 
@@ -71,8 +67,12 @@ export default function DocsApiPage() {
           <table className="w-full min-w-[28rem] text-left text-sm">
             <thead className="border-b border-border bg-card">
               <tr>
-                <th className="px-4 py-3 font-semibold text-foreground">Prop</th>
-                <th className="px-4 py-3 font-semibold text-foreground">Type</th>
+                <th className="px-4 py-3 font-semibold text-foreground">
+                  Prop
+                </th>
+                <th className="px-4 py-3 font-semibold text-foreground">
+                  Type
+                </th>
                 <th className="px-4 py-3 font-semibold text-foreground">
                   Description
                 </th>
@@ -80,7 +80,9 @@ export default function DocsApiPage() {
             </thead>
             <tbody className="divide-y divide-border text-muted">
               <tr>
-                <td className="px-4 py-3 font-mono text-foreground">children</td>
+                <td className="px-4 py-3 font-mono text-foreground">
+                  children
+                </td>
                 <td className="px-4 py-3 font-mono text-xs">ReactNode</td>
                 <td className="px-4 py-3">Your app tree.</td>
               </tr>
@@ -95,8 +97,8 @@ export default function DocsApiPage() {
             children + floating devtools.
           </li>
           <li>
-            <strong className="text-foreground">Production:</strong> children only;
-            devtools are not mounted (no client chunk for the tool).
+            <strong className="text-foreground">Production:</strong> children
+            only; devtools are not mounted (no client chunk for the tool).
           </li>
         </ul>
       </section>
@@ -111,9 +113,10 @@ export default function DocsApiPage() {
         </h2>
         <p className="mt-2 text-muted">
           Each implements <code>FrameworkAdapter</code> from{" "}
-          <code>@rsc-boundary/core</code>: DOM root selection, framework-internal
-          filtering, and wiring for the fiber walk. You rarely import these unless
-          you are composing <code>RscDevtools</code> from core yourself.
+          <code>@rsc-boundary/core</code>: DOM root selection,
+          framework-internal filtering, and wiring for the fiber walk. You
+          rarely import these unless you are composing <code>RscDevtools</code>{" "}
+          from core yourself.
         </p>
         <ul className="mt-3 list-inside list-disc space-y-2 text-muted">
           <li>
@@ -121,8 +124,8 @@ export default function DocsApiPage() {
             <code>@rsc-boundary/next</code>.
           </li>
           <li>
-            <code className="text-foreground">startAdapter</code> — exported from{" "}
-            <code>@rsc-boundary/start</code>.
+            <code className="text-foreground">startAdapter</code> — exported
+            from <code>@rsc-boundary/start</code>.
           </li>
         </ul>
       </section>
@@ -136,28 +139,29 @@ export default function DocsApiPage() {
         </h2>
         <p className="mt-2 text-muted">
           Server Component. Optional marker that injects{" "}
-          <code>{`data-rsc-boundary-server`}</code> onto its single child element so
-          devtools list the subtree as an{" "}
-          <strong className="text-foreground">explicit</strong> server region with
-          your <code>label</code>. It uses an <code>asChild</code>-style pattern — it
-          does <strong className="text-foreground">not</strong> render a wrapper
-          element, so your DOM structure is unchanged.
+          <code>{`data-rsc-boundary-server`}</code> onto its single child
+          element so devtools list the subtree as an{" "}
+          <strong className="text-foreground">explicit</strong> server region
+          with your <code>label</code>. It uses an <code>asChild</code>-style
+          pattern — it does <strong className="text-foreground">not</strong>{" "}
+          render a wrapper element, so your DOM structure is unchanged.
         </p>
         <p className="mt-3 text-muted">
-          <strong className="text-foreground">Production:</strong> the marker is a
-          pass-through. No cloning, no attribute, no extra DOM — leaving a marker in
-          a production build has zero impact on the shipped HTML or CSS.
+          <strong className="text-foreground">Production:</strong> the marker is
+          a pass-through. No cloning, no attribute, no extra DOM — leaving a
+          marker in a production build has zero impact on the shipped HTML or
+          CSS.
         </p>
         <p className="mt-3 text-muted">
-          <strong className="text-foreground">Requirements:</strong> pass a single
-          React element as children. For reliable detection prefer a host element
-          (e.g. <code>&lt;section&gt;</code>, <code>&lt;div&gt;</code>); custom
-          components only propagate the attribute if they spread unknown props onto
-          their root DOM node.
+          <strong className="text-foreground">Requirements:</strong> pass a
+          single React element as children. For reliable detection prefer a host
+          element (e.g. <code>&lt;section&gt;</code>, <code>&lt;div&gt;</code>);
+          custom components only propagate the attribute if they spread unknown
+          props onto their root DOM node.
         </p>
         <p className="mt-3 text-muted">
-          Constant <code className="text-foreground">SERVER_BOUNDARY_DATA_ATTR</code>{" "}
-          is{" "}
+          Constant{" "}
+          <code className="text-foreground">SERVER_BOUNDARY_DATA_ATTR</code> is{" "}
           <code className="rounded bg-muted px-1 py-0.5 text-xs">
             data-rsc-boundary-server
           </code>{" "}
@@ -174,11 +178,11 @@ export default function DocsApiPage() {
           <code className="text-lg">RscDevtoolsStart</code>
         </h2>
         <p className="mt-2 text-muted">
-          Client Components. Each renders the shared{" "}
-          <code>RscDevtools</code> UI from core with the matching adapter
-          pre-wired (no props). Normally you do not import them —{" "}
-          <code>RscBoundaryProvider</code> mounts the right one in development.
-          They are exported for custom layouts or non-standard wiring.
+          Client Components. Each renders the shared <code>RscDevtools</code> UI
+          from core with the matching adapter pre-wired (no props). Normally you
+          do not import them — <code>RscBoundaryProvider</code> mounts the right
+          one in development. They are exported for custom layouts or
+          non-standard wiring.
         </p>
       </section>
 
@@ -208,9 +212,10 @@ export default function DocsApiPage() {
         </h2>
         <p className="mt-2 text-muted">
           The unscoped <code>rsc-boundary</code> package on npm is{" "}
-          <strong>deprecated</strong> and no longer published from this repository.
-          Use <code>@rsc-boundary/next</code> or <code>@rsc-boundary/start</code>{" "}
-          instead (each includes <code>@rsc-boundary/core</code> as a dependency).
+          <strong>deprecated</strong> and no longer published from this
+          repository. Use <code>@rsc-boundary/next</code> or{" "}
+          <code>@rsc-boundary/start</code> instead (each includes{" "}
+          <code>@rsc-boundary/core</code> as a dependency).
         </p>
       </section>
 

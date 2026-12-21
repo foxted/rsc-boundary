@@ -2,10 +2,7 @@
 
 import { beforeEach, describe, expect, it } from "vitest";
 
-import {
-  RSC_DEVTOOLS_DATA_ATTR,
-  SERVER_BOUNDARY_DATA_ATTR,
-} from "./constants";
+import { RSC_DEVTOOLS_DATA_ATTR, SERVER_BOUNDARY_DATA_ATTR } from "./constants";
 import { getServerRegions } from "./fiber-utils";
 import type { ClientComponentWithFiber } from "./fiber-utils";
 import type { FrameworkAdapter, ReactComponentInfo } from "./types";

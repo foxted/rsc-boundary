@@ -14,7 +14,10 @@ export function Footer() {
           <Link href="/docs" className="text-muted hover:text-foreground">
             Docs
           </Link>
-          <Link href="/docs/examples" className="text-muted hover:text-foreground">
+          <Link
+            href="/docs/examples"
+            className="text-muted hover:text-foreground"
+          >
             Examples
           </Link>
           <GitHubRepoLink location="footer" />

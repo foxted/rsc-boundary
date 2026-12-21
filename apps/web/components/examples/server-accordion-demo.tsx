@@ -54,7 +54,9 @@ export function ServerAccordionDemo({
   return (
     <RscServerBoundaryMarker label="ExampleServerAccordion">
       {illustrativeBoundaryChrome ? (
-        <FakeServerChrome label="ExampleServerAccordion">{shell}</FakeServerChrome>
+        <FakeServerChrome label="ExampleServerAccordion">
+          {shell}
+        </FakeServerChrome>
       ) : (
         shell
       )}

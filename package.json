@@ -4,9 +4,11 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev --ui tui",
-    "lint": "turbo run lint --log-order grouped --concurrency=100%",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "lint": "oxlint . --deny-warnings",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "check-types": "turbo run check-types --log-order grouped --concurrency=100%",
+    "knip": "knip --treat-config-hints-as-errors",
     "test": "turbo run test --log-order grouped --concurrency=100%",
     "changeset": "changeset",
     "version-packages": "changeset version",
@@ -14,6 +16,8 @@
   },
   "devDependencies": {
     "@changesets/cli": "^2.30.0",
+    "knip": "^6.56.2",
+    "oxlint": "^1.41.0",
     "prettier": "^3.8.1",
     "turbo": "^2.9.6",
     "typescript": "6.0.2"

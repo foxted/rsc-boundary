@@ -1,0 +1,15 @@
+node_modules
+dist
+.next
+out
+build
+coverage
+.turbo
+.vercel
+.output
+.vinxi
+pnpm-lock.yaml
+*.tsbuildinfo
+next-env.d.ts
+CHANGELOG.md
+**/routeTree.gen.ts

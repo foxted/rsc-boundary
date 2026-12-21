@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { RscServerBoundaryMarker } from "@rsc-boundary/next";
 
 export function Footer() {
@@ -7,9 +8,9 @@ export function Footer() {
         <div className="container footer-inner">
           <span>© 2026 DevPulse. Built to demo RSC Boundary.</span>
           <nav className="footer-links">
-            <a href="/about" className="footer-link">
+            <Link href="/about" className="footer-link">
               About
-            </a>
+            </Link>
             <a
               href="https://github.com/foxted/rsc-boundary"
               className="footer-link"
