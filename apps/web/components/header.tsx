@@ -13,10 +13,7 @@ export function Header() {
         >
           RSC Boundary
         </Link>
-        <nav
-          className="hidden items-center gap-6 md:flex"
-          aria-label="Main"
-        >
+        <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
           <Link
             href="/docs"
             className="text-sm font-medium text-muted transition hover:text-foreground"

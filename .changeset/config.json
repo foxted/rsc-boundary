@@ -3,11 +3,7 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [
-    [
-      "@rsc-boundary/core",
-      "@rsc-boundary/next",
-      "@rsc-boundary/start"
-    ]
+    ["@rsc-boundary/core", "@rsc-boundary/next", "@rsc-boundary/start"]
   ],
   "linked": [],
   "access": "public",
@@ -17,7 +13,6 @@
     "web",
     "next-playground",
     "start-playground",
-    "@repo/eslint-config",
     "@repo/typescript-config"
   ]
 }

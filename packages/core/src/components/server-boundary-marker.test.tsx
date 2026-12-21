@@ -43,9 +43,7 @@ describe("RscServerBoundaryMarker", () => {
         </RscServerBoundaryMarker>,
       );
 
-      expect(html).toBe(
-        `<div ${SERVER_BOUNDARY_DATA_ATTR}="">content</div>`,
-      );
+      expect(html).toBe(`<div ${SERVER_BOUNDARY_DATA_ATTR}="">content</div>`);
     });
 
     it("does not render an extra wrapper element", () => {

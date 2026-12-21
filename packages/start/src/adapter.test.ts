@@ -29,7 +29,10 @@ describe("startAdapter", () => {
       "RscDevtools",
     ];
     for (const name of knownInternals) {
-      expect(startAdapter.internals.has(name), `expected "${name}" to be in internals`).toBe(true);
+      expect(
+        startAdapter.internals.has(name),
+        `expected "${name}" to be in internals`,
+      ).toBe(true);
     }
   });
 

@@ -16,7 +16,9 @@ export function ServerCounterDemo({
   const shell = (
     <div className="space-y-3 rounded-xl border border-border bg-card p-4">
       <p className="text-sm text-foreground">
-        <span className="font-medium text-foreground">Server Component shell</span>
+        <span className="font-medium text-foreground">
+          Server Component shell
+        </span>
         {" — "}
         this paragraph and the container are from a file without{" "}
         <code className="rounded bg-muted px-1 py-0.5 text-xs">
@@ -37,7 +39,9 @@ export function ServerCounterDemo({
   return (
     <RscServerBoundaryMarker label="ExampleServerShellCounter">
       {illustrativeBoundaryChrome ? (
-        <FakeServerChrome label="ExampleServerShellCounter">{shell}</FakeServerChrome>
+        <FakeServerChrome label="ExampleServerShellCounter">
+          {shell}
+        </FakeServerChrome>
       ) : (
         shell
       )}

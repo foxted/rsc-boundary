@@ -71,18 +71,16 @@ export default function DocsGettingStartedPage() {
           <strong className="text-foreground">See it in your app.</strong> Add
           the provider at the root and run your dev server (
           <code>next dev</code>, <code>vinxi dev</code>, or your Start
-          equivalent): use the{" "}
-          <strong className="text-foreground">RSC</strong> control (bottom-left)
-          to toggle live highlights. On this site, the{" "}
+          equivalent): use the <strong className="text-foreground">RSC</strong>{" "}
+          control (bottom-left) to toggle live highlights. On this site, the{" "}
           <Link
             href="/docs/examples"
             className="font-medium text-accent hover:underline"
           >
             Examples
           </Link>{" "}
-          page uses{" "}
-          <strong className="text-foreground">static outlines</strong> so the
-          deployed docs can show the idea without shipping devtools in
+          page uses <strong className="text-foreground">static outlines</strong>{" "}
+          so the deployed docs can show the idea without shipping devtools in
           production.
         </p>
       </aside>
@@ -201,7 +199,9 @@ export default function DocsGettingStartedPage() {
       </h2>
       <p className="mt-3 text-sm text-muted">
         The unscoped{" "}
-        <code className="rounded bg-muted px-1 py-0.5 text-xs">rsc-boundary</code>{" "}
+        <code className="rounded bg-muted px-1 py-0.5 text-xs">
+          rsc-boundary
+        </code>{" "}
         package on npm is <strong>deprecated</strong> and is no longer published
         from this repository. Use <code>@rsc-boundary/next</code> or{" "}
         <code>@rsc-boundary/start</code> (each includes{" "}
@@ -227,8 +227,8 @@ export default function DocsGettingStartedPage() {
           devtools).
         </li>
         <li>
-          In your own project, run your dev server with the provider wired at the
-          root, open any route, and use the{" "}
+          In your own project, run your dev server with the provider wired at
+          the root, open any route, and use the{" "}
           <strong className="text-foreground">RSC</strong> pill (bottom-left).
         </li>
         <li>

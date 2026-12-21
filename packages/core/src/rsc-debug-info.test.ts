@@ -40,7 +40,11 @@ describe("getFiberDebugInfo", () => {
 
   it("returns the raw array unfiltered (callers must narrow with isReactComponentInfo)", () => {
     // Simulate a mixed _debugInfo with non-component entries (ReactTimeInfo, ReactEnvironmentInfo).
-    const mixed = [{ name: "Page", env: "Server" }, { env: "edge" }, { time: 123 }];
+    const mixed = [
+      { name: "Page", env: "Server" },
+      { env: "edge" },
+      { time: 123 },
+    ];
     expect(getFiberDebugInfo({ _debugInfo: mixed })).toBe(mixed);
   });
 
@@ -170,10 +174,7 @@ describe("collectDebugServerRegions", () => {
     const el1 = makeEl();
     const el2 = makeEl();
     const pageInfo: ReactComponentInfo = { name: "Page", env: "Server" };
-    const fibers = [
-      makeFiber([pageInfo], [el1]),
-      makeFiber([pageInfo], [el2]),
-    ];
+    const fibers = [makeFiber([pageInfo], [el1]), makeFiber([pageInfo], [el2])];
     const regions = collectDebugServerRegions(fibers);
     expect(regions).toHaveLength(1);
     expect(regions[0]?.displayLabel).toBe("Page");
@@ -265,9 +266,9 @@ describe("collectDebugServerRegions", () => {
       {
         fiber: {
           _debugInfo: [
-            { time: 123 },          // ReactTimeInfo — no name
-            { env: "edge" },        // ReactEnvironmentInfo — no name
-            { awaited: {} },        // ReactAsyncInfo-like — no name
+            { time: 123 }, // ReactTimeInfo — no name
+            { env: "edge" }, // ReactEnvironmentInfo — no name
+            { awaited: {} }, // ReactAsyncInfo-like — no name
             { name: "Page", env: "Server" as const }, // valid ReactComponentInfo
           ],
         },
@@ -282,12 +283,12 @@ describe("collectDebugServerRegions", () => {
   it("filters out names present in the internals set", () => {
     const el1 = makeEl();
     const el2 = makeEl();
-    const internal: ReactComponentInfo = { name: "LayoutRouter", env: "Server" };
+    const internal: ReactComponentInfo = {
+      name: "LayoutRouter",
+      env: "Server",
+    };
     const user: ReactComponentInfo = { name: "HeroSection", env: "Server" };
-    const fibers = [
-      makeFiber([internal], [el1]),
-      makeFiber([user], [el2]),
-    ];
+    const fibers = [makeFiber([internal], [el1]), makeFiber([user], [el2])];
     const internals = new Set(["LayoutRouter"]);
     const regions = collectDebugServerRegions(fibers, internals);
     expect(regions).toHaveLength(1);

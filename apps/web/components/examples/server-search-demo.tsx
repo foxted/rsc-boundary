@@ -28,8 +28,8 @@ export function ServerSearchDemo({
         <code className="rounded bg-muted px-1 py-0.5 text-xs">
           SERVER_RENDERED_ITEMS
         </code>{" "}
-        is defined in this server module. The filter input narrows results on the
-        client without a round trip.
+        is defined in this server module. The filter input narrows results on
+        the client without a round trip.
       </p>
       {illustrativeBoundaryChrome ? (
         <FakeClientChrome label="SearchFilter">

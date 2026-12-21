@@ -9,7 +9,10 @@ export type {
   ServerRegionInfo,
   ServerRegionSource,
 } from "./types";
-export { createRscBoundaryProvider, type RscBoundaryProviderProps } from "./components/provider-factory";
+export {
+  createRscBoundaryProvider,
+  type RscBoundaryProviderProps,
+} from "./components/provider-factory";
 export { RscDevtools } from "./components/rsc-devtools";
 export { RscServerBoundaryMarker } from "./components/server-boundary-marker";
 export type { ClientComponentWithFiber } from "./fiber-utils";

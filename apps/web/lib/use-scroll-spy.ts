@@ -1,6 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+function getActiveSection(
+  sectionIds: readonly string[],
+  offsetPx: number,
+): string | null {
+  if (sectionIds.length === 0) return null;
+  if (typeof window === "undefined") return sectionIds[0] ?? null;
+
+  if (window.scrollY < 8) {
+    return sectionIds[0] ?? null;
+  }
+
+  let current: string | null = sectionIds[0] ?? null;
+  for (const id of sectionIds) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    if (el.getBoundingClientRect().top <= offsetPx + 1) {
+      current = id;
+    }
+  }
+  return current;
+}
 
 /**
  * Tracks which section id is “current” while scrolling: the last heading whose
@@ -10,44 +32,18 @@ export function useScrollSpy(
   sectionIds: readonly string[],
   offsetPx: number,
 ): string | null {
-  const [active, setActive] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (sectionIds.length === 0) {
-      setActive(null);
-      return;
-    }
-
-    const measure = () => {
-      if (typeof window === "undefined") return;
-
-      if (window.scrollY < 8) {
-        setActive(sectionIds[0] ?? null);
-        return;
-      }
-
-      let current: string | null = sectionIds[0] ?? null;
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= offsetPx + 1) {
-          current = id;
-        }
-      }
-      setActive(current);
-    };
-
-    measure();
-    window.addEventListener("scroll", measure, { passive: true });
-    window.addEventListener("resize", measure);
-    window.addEventListener("hashchange", measure);
-
-    return () => {
-      window.removeEventListener("scroll", measure);
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("hashchange", measure);
-    };
-  }, [sectionIds, offsetPx]);
-
-  return active;
+  return useSyncExternalStore(
+    (onStoreChange) => {
+      window.addEventListener("scroll", onStoreChange, { passive: true });
+      window.addEventListener("resize", onStoreChange);
+      window.addEventListener("hashchange", onStoreChange);
+      return () => {
+        window.removeEventListener("scroll", onStoreChange);
+        window.removeEventListener("resize", onStoreChange);
+        window.removeEventListener("hashchange", onStoreChange);
+      };
+    },
+    () => getActiveSection(sectionIds, offsetPx),
+    () => null,
+  );
 }

@@ -21,7 +21,10 @@ export function SearchFilter({
 
   return (
     <div className="space-y-3 rounded-xl border border-border bg-card p-4">
-      <label className="block text-sm font-medium text-foreground" htmlFor="search-filter-input">
+      <label
+        className="block text-sm font-medium text-foreground"
+        htmlFor="search-filter-input"
+      >
         Search (client)
       </label>
       <input

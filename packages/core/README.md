@@ -18,14 +18,13 @@ import type { FrameworkAdapter } from "@rsc-boundary/core";
 
 export const myAdapter: FrameworkAdapter = {
   name: "my-framework",
-  internals: new Set(["RouterProvider", "InternalComponent", /* ... */]),
+  internals: new Set(["RouterProvider", "InternalComponent" /* ... */]),
   rootCandidates: () => [
     document.getElementById("app"),
     document.body,
     document.documentElement,
   ],
-  resolveScanContainer: () =>
-    document.getElementById("app") ?? document.body,
+  resolveScanContainer: () => document.getElementById("app") ?? document.body,
 };
 ```
 
@@ -44,18 +43,20 @@ export function RscDevtoolsMyFramework() {
 import { createRscBoundaryProvider } from "@rsc-boundary/core";
 import { RscDevtoolsMyFramework } from "./devtools";
 
-export const RscBoundaryProvider = createRscBoundaryProvider(RscDevtoolsMyFramework);
+export const RscBoundaryProvider = createRscBoundaryProvider(
+  RscDevtoolsMyFramework,
+);
 ```
 
 ## API
 
-| Export | Description |
-|---|---|
-| `createRscBoundaryProvider(DevtoolsComponent)` | Factory that returns a server component provider |
-| `RscDevtools` | Client component; accepts `adapter` prop |
-| `RscServerBoundaryMarker` | Optional server component for explicit region labeling |
-| `FrameworkAdapter` | Interface adapter objects must implement |
-| `SERVER_BOUNDARY_DATA_ATTR` | Data attribute used by `RscServerBoundaryMarker` |
+| Export                                         | Description                                            |
+| ---------------------------------------------- | ------------------------------------------------------ |
+| `createRscBoundaryProvider(DevtoolsComponent)` | Factory that returns a server component provider       |
+| `RscDevtools`                                  | Client component; accepts `adapter` prop               |
+| `RscServerBoundaryMarker`                      | Optional server component for explicit region labeling |
+| `FrameworkAdapter`                             | Interface adapter objects must implement               |
+| `SERVER_BOUNDARY_DATA_ATTR`                    | Data attribute used by `RscServerBoundaryMarker`       |
 
 ## Requirements
 

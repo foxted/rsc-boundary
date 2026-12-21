@@ -1,13 +1,8 @@
-import {
-  useState,
-  useEffect,
-  useRef,
-  type CSSProperties,
-} from "react";
+import { useState, type CSSProperties } from "react";
 
 import { RSC_DEVTOOLS_DATA_ATTR } from "../constants";
 import type { ClientComponentInfo, ServerRegionInfo } from "../types";
-import { COLORS, PANEL_STYLES, applyStyles } from "../styles";
+import { COLORS, PANEL_STYLES } from "../styles";
 import { LegendItem } from "./devtools-legend-item";
 import { ClientComponentEntry } from "./devtools-client-component-entry";
 import { ServerRegionEntry } from "./devtools-server-region-entry";
@@ -20,13 +15,7 @@ export interface PanelProps {
 }
 
 export function Panel({ clientComponents, serverRegions }: PanelProps) {
-  const panelRef = useRef<HTMLDivElement>(null);
   const [tab, setTab] = useState<PanelTab>("client");
-
-  useEffect(() => {
-    if (!panelRef.current) return;
-    applyStyles(panelRef.current, PANEL_STYLES);
-  }, []);
 
   const tabBase: CSSProperties = {
     flex: 1,
@@ -60,7 +49,10 @@ export function Panel({ clientComponents, serverRegions }: PanelProps) {
   };
 
   return (
-    <div ref={panelRef} {...{ [RSC_DEVTOOLS_DATA_ATTR]: "" }}>
+    <div
+      style={PANEL_STYLES as CSSProperties}
+      {...{ [RSC_DEVTOOLS_DATA_ATTR]: "" }}
+    >
       <div
         style={{
           marginBottom: 10,
@@ -97,9 +89,8 @@ export function Panel({ clientComponents, serverRegions }: PanelProps) {
           Server:{" "}
           <span style={{ color: "rgba(147, 197, 253, 0.95)" }}>explicit</span>{" "}
           (marker) ·{" "}
-          <span style={{ color: "rgba(134, 239, 172, 0.9)" }}>rsc</span>{" "}
-          (debug info) ·{" "}
-          <span style={{ color: "rgba(255,255,255,0.65)" }}>~</span>{" "}
+          <span style={{ color: "rgba(134, 239, 172, 0.9)" }}>rsc</span> (debug
+          info) · <span style={{ color: "rgba(255,255,255,0.65)" }}>~</span>{" "}
           (heuristic).
         </div>
       </div>
@@ -178,7 +169,10 @@ export function Panel({ clientComponents, serverRegions }: PanelProps) {
           {clientComponents.length > 0 ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
               {clientComponents.map((comp, i) => (
-                <ClientComponentEntry key={`${comp.name}-${i}`} component={comp} />
+                <ClientComponentEntry
+                  key={`${comp.name}-${i}`}
+                  component={comp}
+                />
               ))}
             </div>
           ) : (
@@ -208,10 +202,7 @@ export function Panel({ clientComponents, serverRegions }: PanelProps) {
           {serverRegions.length > 0 ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
               {serverRegions.map((region, i) => (
-                <ServerRegionEntry
-                  key={`server-region-${i}`}
-                  region={region}
-                />
+                <ServerRegionEntry key={`server-region-${i}`} region={region} />
               ))}
             </div>
           ) : (

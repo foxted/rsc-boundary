@@ -10,9 +10,9 @@ describe("formatDevtoolsLabelCaption", () => {
   });
 
   it("labels explicit server regions", () => {
-    expect(
-      formatDevtoolsLabelCaption("Hero", "server", "explicit"),
-    ).toBe("Server (explicit): Hero");
+    expect(formatDevtoolsLabelCaption("Hero", "server", "explicit")).toBe(
+      "Server (explicit): Hero",
+    );
   });
 
   it("labels heuristic server regions", () => {
@@ -22,9 +22,9 @@ describe("formatDevtoolsLabelCaption", () => {
   });
 
   it("labels rsc-debug server regions", () => {
-    expect(
-      formatDevtoolsLabelCaption("Article", "server", "rsc-debug"),
-    ).toBe("Server (rsc): Article");
+    expect(formatDevtoolsLabelCaption("Article", "server", "rsc-debug")).toBe(
+      "Server (rsc): Article",
+    );
   });
 
   it("treats missing server source as heuristic wording", () => {
