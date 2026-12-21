@@ -1,9 +1,25 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type { NextConfig } from "next";
+import {
+  getSecurityHeaders,
+  SECURITY_HEADERS_SOURCE,
+} from "./lib/security-headers";
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
   skipTrailingSlashRedirect: true,
+  async headers() {
+    return [
+      {
+        source: SECURITY_HEADERS_SOURCE,
+        headers: getSecurityHeaders({
+          isDev: process.env.NODE_ENV !== "production",
+        }),
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
