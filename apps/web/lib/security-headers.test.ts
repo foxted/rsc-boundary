@@ -7,6 +7,18 @@ import {
   VERCEL_ANALYTICS_ORIGIN,
 } from "./security-headers";
 
+function directive(csp: string, name: string): string {
+  const match = csp
+    .split("; ")
+    .find((part) => part.startsWith(`${name} `));
+
+  if (!match) {
+    throw new Error(`Missing CSP directive: ${name}`);
+  }
+
+  return match;
+}
+
 describe("getContentSecurityPolicy", () => {
   it("blocks framing", () => {
     expect(getContentSecurityPolicy()).toContain("frame-ancestors 'none'");
@@ -31,19 +43,17 @@ describe("getContentSecurityPolicy", () => {
       expect(csp).toContain(origin);
     }
 
-    expect(csp).toMatch(/script-src[^;]*https:\/\/us-assets\.i\.posthog\.com/);
-    expect(csp).toMatch(/connect-src[^;]*https:\/\/us\.i\.posthog\.com/);
-    expect(csp).toMatch(/connect-src[^;]*https:\/\/us\.posthog\.com/);
+    expect(directive(csp, "script-src")).toContain(
+      "https://us-assets.i.posthog.com",
+    );
+    expect(directive(csp, "connect-src")).toContain("https://us.i.posthog.com");
+    expect(directive(csp, "connect-src")).toContain("https://us.posthog.com");
   });
 
   it("permits Vercel Analytics scripts", () => {
     const csp = getContentSecurityPolicy();
-    expect(csp).toMatch(
-      new RegExp(`script-src[^;]*${VERCEL_ANALYTICS_ORIGIN}`),
-    );
-    expect(csp).toMatch(
-      new RegExp(`connect-src[^;]*${VERCEL_ANALYTICS_ORIGIN}`),
-    );
+    expect(directive(csp, "script-src")).toContain(VERCEL_ANALYTICS_ORIGIN);
+    expect(directive(csp, "connect-src")).toContain(VERCEL_ANALYTICS_ORIGIN);
   });
 
   it("keeps fonts and images first-party", () => {
