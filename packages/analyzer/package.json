@@ -1,6 +1,6 @@
 {
   "name": "@rsc-boundary/analyzer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "license": "MIT",
   "description": "Static RSC server/client boundary analyzer for Next.js App Router and TanStack Start.",
