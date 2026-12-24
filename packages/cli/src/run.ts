@@ -18,6 +18,8 @@ import {
 } from "./format";
 import { parseCli, UsageError, helpText, type ParsedCli } from "./parse-args";
 import { toProjectRelative } from "./path-util";
+import { runHook } from "./hook";
+import { runInitHooks } from "./init-hooks";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -125,15 +127,18 @@ function runGraph(flags: ParsedCli, cwd: string): RunResult {
   return { stdout, stderr: "", exitCode: 0 };
 }
 
-export function runCli(argv: string[], cwd: string): RunResult {
+export function runCli(argv: string[], cwd: string, stdin = ""): RunResult {
   try {
     const flags = parseCli(argv);
+    const workingCwd = flags.cwdFlag ? resolve(cwd, flags.cwdFlag) : cwd;
     if (flags.help) return { stdout: helpText(), stderr: "", exitCode: 0 };
     if (flags.version)
       return { stdout: `${cliVersion()}\n`, stderr: "", exitCode: 0 };
-    if (flags.command === "check") return runCheck(flags, cwd);
-    if (flags.command === "explain") return runExplain(flags, cwd);
-    return runGraph(flags, cwd);
+    if (flags.command === "check") return runCheck(flags, workingCwd);
+    if (flags.command === "explain") return runExplain(flags, workingCwd);
+    if (flags.command === "graph") return runGraph(flags, workingCwd);
+    if (flags.command === "hook") return runHook(flags, workingCwd, stdin);
+    return runInitHooks(flags, workingCwd);
   } catch (error) {
     if (error instanceof UsageError) {
       return { stdout: "", stderr: `${error.message}\n`, exitCode: 2 };
