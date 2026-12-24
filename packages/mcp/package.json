@@ -1,0 +1,48 @@
+{
+  "name": "@rsc-boundary/mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Stdio MCP server for the RSC boundary analyzer. Coding agents call check_boundaries, explain_file, and get_boundary_graph.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/foxted/rsc-boundary.git",
+    "directory": "packages/mcp"
+  },
+  "bin": {
+    "rsc-boundary-mcp": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@rsc-boundary/analyzer": "workspace:*",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^25.8.0",
+    "tsup": "^8.5.1",
+    "typescript": "6.0.3",
+    "vitest": "^4.1.0"
+  }
+}

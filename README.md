@@ -92,6 +92,7 @@ pnpm remove rsc-boundary && pnpm add @rsc-boundary/start
 | [`@rsc-boundary/start`](packages/start)       | TanStack Start adapter + `RscBoundaryProvider`                                     |
 | [`@rsc-boundary/analyzer`](packages/analyzer) | Static, build-free server/client boundary analyzer                                 |
 | [`@rsc-boundary/cli`](packages/cli)           | `rsc-boundary` CLI: `check`, `explain`, `graph`, `hook`, `init-hooks`              |
+| [`@rsc-boundary/mcp`](packages/mcp)           | Stdio MCP server: `check_boundaries`, `explain_file`, `get_boundary_graph`         |
 
 For behavior details, optional APIs (`RscDevtools`, explicit server markers), architecture, and limitations, read the per-package READMEs.
 
@@ -115,6 +116,31 @@ rsc-boundary init-hooks --dry-run
 ```
 
 See [`packages/cli/README.md`](packages/cli/README.md) for `hook` targets, flags, and JSON shapes.
+
+## MCP server
+
+Coding agents (Cursor, Claude Code, Windsurf, VS Code) can call the analyzer over [MCP](https://modelcontextprotocol.io) stdio:
+
+```bash
+npx -y @rsc-boundary/mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "rsc-boundary": {
+      "command": "npx",
+      "args": ["-y", "@rsc-boundary/mcp"]
+    }
+  }
+}
+```
+
+```bash
+claude mcp add rsc-boundary -- npx -y @rsc-boundary/mcp
+```
+
+Tools: `check_boundaries`, `explain_file`, `get_boundary_graph`. Copy-paste client configs: [`packages/mcp`](packages/mcp).
 
 ## Agent skills
 

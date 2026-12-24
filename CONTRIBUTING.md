@@ -9,6 +9,9 @@ How to work in the **RSC Boundary** monorepo. For broader conventions (stack, AI
 | [`packages/core`](packages/core)                       | `@rsc-boundary/core` — framework-agnostic detection, highlighting, devtools UI            |
 | [`packages/next`](packages/next)                       | `@rsc-boundary/next` — Next.js App Router adapter                                         |
 | [`packages/start`](packages/start)                     | `@rsc-boundary/start` — TanStack Start adapter                                            |
+| [`packages/analyzer`](packages/analyzer)               | `@rsc-boundary/analyzer` — static RSC server/client boundary analyzer                     |
+| [`packages/cli`](packages/cli)                         | `@rsc-boundary/cli` — `rsc-boundary` CLI                                                  |
+| [`packages/mcp`](packages/mcp)                         | `@rsc-boundary/mcp` — stdio MCP server for coding agents                                  |
 | [`apps/web`](apps/web)                                 | Next.js app: marketing, docs, interactive examples (`workspace:*` → `@rsc-boundary/next`) |
 | [`config/typescript-config`](config/typescript-config) | Shared TypeScript configs (`@repo/typescript-config`)                                     |
 

@@ -13,6 +13,9 @@ Monorepo for **RSC Boundary**: tooling that visualizes the boundary between **Re
 | `packages/core`            | `@rsc-boundary/core` — framework-agnostic: fiber walk, highlights, devtools UI, `FrameworkAdapter` contract.    |
 | `packages/next`            | `@rsc-boundary/next` — Next.js App Router adapter + `RscBoundaryProvider`.                                      |
 | `packages/start`           | `@rsc-boundary/start` — TanStack Start adapter + `RscBoundaryProvider`.                                         |
+| `packages/analyzer`        | `@rsc-boundary/analyzer` — static RSC server/client boundary analyzer.                                          |
+| `packages/cli`             | `@rsc-boundary/cli` — `rsc-boundary` CLI (`check`, `explain`, `graph`, `hook`).                                 |
+| `packages/mcp`             | `@rsc-boundary/mcp` — stdio MCP server wrapping the analyzer for coding agents.                                 |
 | `apps/web`                 | Next.js app: marketing, docs snippets, interactive examples. Depends on `@rsc-boundary/next` via `workspace:*`. |
 | `playgrounds/next`         | Minimal Next.js 16 App Router app that smoke-tests `@rsc-boundary/next`. Private, not published.                |
 | `playgrounds/start`        | Minimal TanStack Start app that smoke-tests `@rsc-boundary/start`. Private, not published.                      |
@@ -23,6 +26,7 @@ Monorepo for **RSC Boundary**: tooling that visualizes the boundary between **Re
 - Framework-agnostic detection / highlight logic → `packages/core`.
 - Next.js-specific adapter changes (internals list, root element) → `packages/next`.
 - TanStack Start-specific adapter changes → `packages/start`.
+- Static analyzer, CLI, and MCP server → `packages/analyzer`, `packages/cli`, `packages/mcp`.
 - Wiring, copy, and example routes for the public site → `apps/web`.
 
 ## Stack

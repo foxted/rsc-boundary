@@ -15,6 +15,7 @@
       "ignore": ["test/fixtures/**"],
     },
     "packages/cli": {},
+    "packages/mcp": {},
     "playgrounds/next": {},
     "playgrounds/start": {
       // File-based routes are imported via generated routeTree.
